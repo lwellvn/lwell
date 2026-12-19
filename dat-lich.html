@@ -1,0 +1,2436 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt Lịch Hẹn 1–1 · L Well — Không Gian Giãn Cơ &amp; Phục Hồi Vận Động 1–1</title>
+  <meta name="description" content="Đặt lịch hẹn giãn cơ &amp; phục hồi vận động riêng tư 1–1 tại L Well (Tầng 2, số 61A, ngõ 5 Hoàng Quốc Việt, phường Nghĩa Đô, Hà Nội). Xem lịch trống trực tiếp, khảo sát thể trạng nhanh và nhận xác nhận tự động.">
+  <meta name="theme-color" content="#EFE8DD">
+
+  <!-- Google Fonts: Lora (600, 700) & Be Vietnam Pro (400, 500, 600, 700) hỗ trợ đầy đủ tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <!-- Thư viện EmailJS SDK để tự động gửi Phiếu đặt lịch về Email khách hàng -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <style>
+    /* =====================================================================
+       L WELL — TRANG ĐẶT LỊCH RIÊNG TƯ 1–1 (dat-lich.html)
+       Bảng màu: #EFE8DD · #1F1713 · #4A3B32 · #9E6236
+       Phông chữ: Lora & Be Vietnam Pro
+       ===================================================================== */
+    :root {
+      --bg-cream: #EFE8DD;
+      --bg-beige: #EFE8DD;
+      --bg-highlight: #F7F2EA;
+      --bg-placeholder: #E7DDD0;
+      --bg-dark: #1F1713;
+      --bg-dark-elevated: #2A201B;
+      --bg-dark-soft: #332721;
+
+      --text-primary: #1F1713;
+      --text-secondary: #4A3B32;
+      --text-on-dark: #EFE8DD;
+      --text-on-dark-muted: #D5C8B7;
+      --accent: #9E6236;
+      --accent-hover: #87512A;
+      --accent-light: #C88A55;
+      --accent-soft: rgba(158, 98, 54, 0.14);
+
+      --border-subtle: rgba(31, 23, 19, 0.12);
+      --border-accent: rgba(158, 98, 54, 0.45);
+      --border-on-dark: rgba(239, 232, 221, 0.14);
+      --border-footer-divider: #3A2E27;
+
+      --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      --container-max: 1220px;
+      --header-height: 86px;
+      --radius-sm: 6px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+
+      --shadow-soft: 0 14px 36px rgba(31, 23, 19, 0.07);
+      --shadow-card: 0 18px 44px rgba(31, 23, 19, 0.09);
+
+      --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-fast: 0.24s var(--ease-calm);
+      --transition-med: 0.42s var(--ease-calm);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-height) + 12px);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      background-color: var(--bg-cream);
+      overflow-x: hidden;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    fieldset {
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      background: var(--bg-dark);
+      color: var(--text-on-dark);
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      z-index: 9999;
+      transition: top var(--transition-fast);
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+    }
+
+    .section {
+      padding: clamp(3.25rem, 6vw, 5.25rem) 0 clamp(4.5rem, 7.5vw, 6.5rem);
+      position: relative;
+    }
+
+    .bg-cream {
+      background-color: var(--bg-cream);
+      color: var(--text-secondary);
+    }
+
+    .bg-dark {
+      background-color: var(--bg-dark);
+      color: var(--text-on-dark);
+    }
+
+    /* =====================================================================
+       TYPOGRAPHY & BUTTONS
+       ===================================================================== */
+    h1,
+    h2,
+    h3,
+    h4 {
+      margin: 0;
+      color: var(--text-primary);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+    }
+
+    .eyebrow {
+      margin: 0 0 1rem;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      line-height: 1.5;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 3.4vw, 2.65rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 1.15rem;
+    }
+
+    .section-lead {
+      margin: 0;
+      font-size: clamp(0.98rem, 1.25vw, 1.06rem);
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    .section-header-center {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto clamp(2.25rem, 4.5vw, 3.25rem);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.92rem 1.75rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        border-color var(--transition-fast),
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+      text-align: center;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background-color: var(--bg-dark);
+      color: var(--text-on-dark);
+      border-color: var(--bg-dark);
+    }
+
+    .btn-primary:hover {
+      background-color: #32251E;
+      border-color: #32251E;
+      box-shadow: 0 10px 24px rgba(31, 23, 19, 0.18);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text-primary);
+      border-color: var(--accent);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--accent);
+      color: var(--text-on-dark);
+    }
+
+    /* =====================================================================
+       HEADER GỌN GÀNG CHO TRANG ĐẶT LỊCH
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(239, 232, 221, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(31, 23, 19, 0.08);
+      transition: box-shadow var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .site-header.is-scrolled {
+      background-color: rgba(239, 232, 221, 0.98);
+      box-shadow: 0 8px 28px rgba(31, 23, 19, 0.07);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      min-height: var(--header-height);
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      padding: 6px 0;
+    }
+
+    .brand-logo-img {
+      height: 68px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .btn-back-home {
+      padding: 0.68rem 1.35rem;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       ĐẶT HẸN 3 BƯỚC + TIMELINE LỊCH TRỐNG + KHẢO SÁT (#EFE8DD)
+       ===================================================================== */
+    .booking-steps-summary {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.45rem 0.85rem;
+    }
+
+    .step-arrow {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .booking-wrapper {
+      max-width: 920px;
+      margin: 0 auto;
+      background-color: var(--bg-highlight);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.6rem, 4vw, 3rem);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stepper-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 2.25rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .stepper-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: transparent;
+      border: 0;
+      padding: 0.35rem 0.25rem;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-weight: 500;
+      transition: color var(--transition-fast);
+    }
+
+    .stepper-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(31, 23, 19, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .stepper-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .stepper-node.is-active {
+      color: var(--text-primary);
+    }
+
+    .stepper-node.is-active .stepper-num {
+      background-color: var(--bg-dark);
+      border-color: var(--bg-dark);
+      color: var(--text-on-dark);
+    }
+
+    .stepper-node.is-completed .stepper-num {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--text-on-dark);
+    }
+
+    .stepper-line {
+      flex: 1;
+      height: 1.5px;
+      background-color: rgba(31, 23, 19, 0.14);
+      min-width: 24px;
+    }
+
+    .booking-notice {
+      margin-bottom: 1.5rem;
+      padding: 0.85rem 1.15rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .step-heading {
+      margin-bottom: 1.75rem;
+    }
+
+    .step-heading h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .step-heading p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    .form-group {
+      margin-bottom: 1.45rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .required-mark {
+      color: var(--accent);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 0.82rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(31, 23, 19, 0.2);
+      background-color: var(--bg-cream);
+      color: var(--text-primary);
+      font-weight: 500;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: #FAF6F0;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 88px;
+    }
+
+    /* Radio cards cho 3 gói theo giờ */
+    .radio-cards-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .package-consult-hint {
+      margin: 0.85rem 0 0;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .package-consult-link {
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .package-consult-link:hover {
+      color: var(--text-primary);
+    }
+
+    .radio-card {
+      cursor: pointer;
+      display: block;
+    }
+
+    .radio-card input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .radio-card-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      height: 100%;
+      padding: 0.95rem 1.05rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(31, 23, 19, 0.16);
+      background-color: var(--bg-cream);
+      transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .radio-card-title {
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .radio-card-meta {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .radio-card input:checked + .radio-card-box {
+      border-color: var(--accent);
+      background-color: var(--bg-dark);
+      box-shadow: 0 10px 22px rgba(31, 23, 19, 0.14);
+    }
+
+    .radio-card input:checked + .radio-card-box .radio-card-title {
+      color: var(--text-on-dark);
+    }
+
+    .radio-card input:checked + .radio-card-box .radio-card-meta {
+      color: #E3B68D;
+    }
+
+    .radio-card input:focus-visible + .radio-card-box {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Bảng lịch trống trong ngày (Timeline 09:00 – 21:00) */
+    .availability-board {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .availability-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .availability-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.75rem;
+    }
+
+    .availability-title {
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .availability-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .swatch-free {
+      background-color: var(--bg-highlight);
+      border: 1px solid rgba(31, 23, 19, 0.22);
+    }
+
+    .swatch-booked {
+      background-color: #6B574B;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(239, 232, 221, 0.22),
+        rgba(239, 232, 221, 0.22) 4px,
+        transparent 4px,
+        transparent 8px
+      );
+      border: 1px solid #4A3B32;
+    }
+
+    .swatch-selected {
+      background-color: var(--accent);
+      border: 1px solid var(--accent-hover);
+    }
+
+    .timeline-track-wrap {
+      margin-bottom: 0.95rem;
+    }
+
+    .timeline-track {
+      position: relative;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-highlight);
+      border: 1px solid rgba(31, 23, 19, 0.16);
+      overflow: hidden;
+    }
+
+    .timeline-gridlines {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      pointer-events: none;
+    }
+
+    .timeline-gridlines span {
+      border-right: 1px dashed rgba(31, 23, 19, 0.09);
+    }
+
+    .timeline-gridlines span:last-child {
+      border-right: 0;
+    }
+
+    .timeline-block {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: left 0.25s var(--ease-calm), width 0.25s var(--ease-calm);
+    }
+
+    .timeline-block-booked {
+      background-color: #5C493E;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(239, 232, 221, 0.2),
+        rgba(239, 232, 221, 0.2) 5px,
+        transparent 5px,
+        transparent 10px
+      );
+      color: var(--text-on-dark);
+      z-index: 2;
+    }
+
+    .timeline-block-selected {
+      background-color: rgba(158, 98, 54, 0.9);
+      color: var(--text-on-dark);
+      border: 1px solid var(--bg-dark);
+      z-index: 3;
+    }
+
+    .timeline-block-selected.is-conflict {
+      background-color: rgba(164, 48, 36, 0.9);
+      border-color: #7D261C;
+    }
+
+    .timeline-hours {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.4rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .booked-tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+    }
+
+    .booked-tags-label {
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .booked-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background-color: #4A3B32;
+      color: var(--text-on-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .booked-pill-empty {
+      background-color: rgba(158, 98, 54, 0.14);
+      color: var(--text-primary);
+    }
+
+    /* Bộ chọn giờ bắt đầu chẵn (09:00 – 20:00) */
+    .flexible-time-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .time-calculated-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      padding: 0.82rem 1.05rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-cream);
+      border: 1.5px solid var(--border-accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .time-calculated-banner.is-conflict {
+      background-color: rgba(158, 54, 42, 0.1);
+      border-color: rgba(158, 54, 42, 0.5);
+      color: #7D261C;
+    }
+
+    .time-calc-range {
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .time-calculated-banner.is-conflict .time-calc-range {
+      color: #7D261C;
+    }
+
+    .quick-times-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    .time-chip-btn {
+      padding: 0.62rem 0.45rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(31, 23, 19, 0.18);
+      background-color: var(--bg-cream);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .time-chip-btn:hover:not(:disabled):not(.is-selected) {
+      border-color: var(--accent);
+      background-color: #F5EEE4;
+    }
+
+    .time-chip-btn.is-selected,
+    .time-chip-btn.is-selected:hover {
+      background-color: var(--bg-dark);
+      border-color: var(--bg-dark);
+      color: var(--text-on-dark);
+      box-shadow: 0 6px 14px rgba(31, 23, 19, 0.16);
+    }
+
+    .time-chip-btn:disabled,
+    .time-chip-btn.is-booked {
+      background-color: rgba(74, 59, 50, 0.1);
+      border-color: rgba(74, 59, 50, 0.18);
+      color: rgba(74, 59, 50, 0.55);
+      text-decoration: line-through;
+      opacity: 0.58;
+      cursor: not-allowed;
+    }
+
+    /* Khung lưu ý giữ lịch & thay đổi lịch hẹn (Bước 1) */
+    .policy-notice-box {
+      margin: 0 0 1.4rem;
+      padding: 1rem 1.25rem;
+      background-color: #E7DDD0;
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.72;
+    }
+
+    .policy-notice-title {
+      margin: 0 0 0.45rem;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .policy-notice-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .policy-notice-list li strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Bố cục khảo sát Bước 2 */
+    .survey-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.35rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .survey-card,
+    .survey-card-full {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.3rem;
+    }
+
+    .survey-group-title {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 1rem;
+    }
+
+    .survey-card .form-input,
+    .survey-card-full .form-textarea {
+      background-color: var(--bg-highlight);
+    }
+
+    .inline-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill-choice {
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .pill-choice input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .pill-choice span {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.52rem 0.92rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid rgba(31, 23, 19, 0.18);
+      background-color: var(--bg-highlight);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: all var(--transition-fast);
+    }
+
+    .pill-choice input:checked + span {
+      background-color: var(--bg-dark);
+      border-color: var(--bg-dark);
+      color: var(--text-on-dark);
+    }
+
+    .pill-choice-accent input:checked + span {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--text-on-dark);
+    }
+
+    .pill-choice input:focus-visible + span {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .slider-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.4rem 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .slider-header .form-label {
+      margin-bottom: 0;
+    }
+
+    .slider-readout {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.3rem;
+      color: var(--text-primary);
+    }
+
+    .slider-readout strong {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .slider-readout em {
+      font-style: normal;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-left: 0.25rem;
+    }
+
+    .tension-slider {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .slider-scale {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .form-error {
+      margin: 0 0 1.25rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      background-color: rgba(158, 54, 42, 0.1);
+      border: 1px solid rgba(158, 54, 42, 0.35);
+      color: #7D261C;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .step-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.9rem;
+      margin-top: 1.65rem;
+      padding-top: 1.45rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .step-actions-end {
+      justify-content: flex-end;
+    }
+
+    /* Phiếu tóm tắt đặt lịch (Bước 3 kết quả) */
+    .booking-summary-box {
+      margin-top: 0.5rem;
+    }
+
+    .booking-confirmed-banner {
+      margin-bottom: 1.25rem;
+      padding: 1rem 1.2rem;
+      border-radius: 10px;
+      background-color: rgba(158, 98, 54, 0.14);
+      border-left: 3.5px solid var(--accent);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .booking-sync-meta {
+      margin-top: 0.4rem;
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .summary-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .summary-header .eyebrow {
+      margin-bottom: 0.35rem;
+    }
+
+    .summary-header h3 {
+      font-size: 1.38rem;
+    }
+
+    .text-edit-btn {
+      background: transparent;
+      border: 0;
+      padding: 0.35rem 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+
+    .summary-preview {
+      margin: 0;
+      padding: 1.35rem 1.45rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-cream);
+      border: 1.5px solid var(--border-accent);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      line-height: 1.76;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* =====================================================================
+       FOOTER GỌN GÀNG (#1F1713)
+       ===================================================================== */
+    .booking-footer {
+      padding: 2.5rem 0;
+      color: var(--text-on-dark);
+    }
+
+    .booking-footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem 2rem;
+    }
+
+    .booking-footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-logo-img {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+      filter: brightness(0) saturate(100%) invert(94%) sepia(11%) saturate(420%) hue-rotate(348deg) brightness(102%) contrast(98%);
+    }
+
+    .booking-footer-copy {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-on-dark-muted);
+      line-height: 1.6;
+    }
+
+    .booking-footer-copy strong {
+      color: var(--text-on-dark);
+      font-weight: 600;
+    }
+
+    .booking-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.4rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-on-dark);
+    }
+
+    .booking-footer-links a:hover {
+      color: #E3B68D;
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (max-width: 767px) {
+      :root {
+        --header-height: 74px;
+      }
+
+      .brand-logo-img {
+        height: 56px;
+      }
+
+      .btn-back-home {
+        padding: 0.58rem 0.95rem;
+        font-size: 0.84rem;
+      }
+
+      .radio-cards-grid-3,
+      .survey-columns,
+      .form-row-2,
+      .form-row-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .quick-times-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .stepper-bar {
+        gap: 0.35rem;
+      }
+
+      .stepper-node {
+        flex-direction: column;
+        gap: 0.35rem;
+        flex: 1;
+      }
+
+      .stepper-label {
+        font-size: 0.74rem;
+        text-align: center;
+        line-height: 1.3;
+      }
+
+      .stepper-line {
+        margin-bottom: 1.4rem;
+        min-width: 14px;
+      }
+
+      .timeline-hours span:nth-child(even) {
+        display: none;
+      }
+
+      .timeline-block {
+        font-size: 0;
+        padding: 0;
+      }
+
+      .step-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+
+      .step-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#dat-lich">Chuyển đến biểu mẫu đặt lịch</a>
+
+  <!-- =================================================================
+       HEADER GỌN GÀNG CHO TRANG ĐẶT LỊCH
+       ================================================================= -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="L Well — Quay lại trang chủ">
+        <img src="logo.png" alt="Logo L Well — THẤU · CHẠM · MỞ · AN" class="brand-logo-img" height="68">
+      </a>
+
+      <a href="index.html" class="btn btn-outline btn-back-home">← Quay lại trang chủ</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =================================================================
+         ĐẶT HẸN 3 BƯỚC, ĐỒNG BỘ LỊCH TRỐNG 2 CHIỀU & XÁC NHẬN TỰ ĐỘNG — Nền #EFE8DD
+         ================================================================= -->
+    <section class="section section-booking bg-cream" id="dat-lich">
+      <div class="container">
+        <div class="section-header-center">
+          <p class="eyebrow">ĐẶT LỊCH HẸN RIÊNG TƯ 1–1</p>
+          <h1 class="section-title">Cá nhân hóa ngay từ trước khi bạn bước qua cánh cửa phòng</h1>
+          <p class="section-lead booking-steps-summary">
+            <span>(1) Chọn gói &amp; giờ chẵn còn trống</span>
+            <span class="step-arrow" aria-hidden="true">→</span>
+            <span>(2) Khảo sát nhanh thể trạng</span>
+            <span class="step-arrow" aria-hidden="true">→</span>
+            <span>(3) Lưu hồ sơ &amp; Xác nhận tự động</span>
+          </p>
+        </div>
+
+        <div class="booking-wrapper">
+          <div class="stepper-bar" role="tablist" aria-label="Tiến trình đặt lịch 3 bước">
+            <button type="button" class="stepper-node is-active" data-goto-step="1" aria-current="step">
+              <span class="stepper-num">1</span>
+              <span class="stepper-label">Gói buổi &amp; Lịch trống</span>
+            </button>
+            <span class="stepper-line" aria-hidden="true"></span>
+            <button type="button" class="stepper-node" data-goto-step="2">
+              <span class="stepper-num">2</span>
+              <span class="stepper-label">Khảo sát thể trạng</span>
+            </button>
+            <span class="stepper-line" aria-hidden="true"></span>
+            <button type="button" class="stepper-node" data-goto-step="3">
+              <span class="stepper-num">3</span>
+              <span class="stepper-label">Xác nhận &amp; Gửi lịch</span>
+            </button>
+          </div>
+
+          <div class="booking-notice" id="booking-package-notice" role="status" aria-live="polite" hidden></div>
+
+          <form id="booking-form" class="booking-form" novalidate>
+            <!-- ==================== BƯỚC 1 ==================== -->
+            <div class="form-step is-active" data-step-panel="1">
+              <div class="step-heading">
+                <h3>Bước 1 · Chọn gói buổi, Ngày dự kiến &amp; Khung giờ bắt đầu</h3>
+                <p>L Well phục vụ từ 09:00 – 21:00. Hệ thống tự động đồng bộ lịch trống, tính giờ kết thúc theo thời lượng gói và khóa khung giờ đã kín.</p>
+              </div>
+
+              <fieldset class="form-group">
+                <legend class="form-label">Lựa chọn gói buổi theo giờ <span class="required-mark">*</span></legend>
+                <div class="radio-cards-grid-3">
+                  <label class="radio-card">
+                    <input type="radio" name="package" value="Phục Hồi Trọng Tâm — 60 phút (600.000đ)" data-duration="60">
+                    <span class="radio-card-box">
+                      <span class="radio-card-title">Phục Hồi Trọng Tâm</span>
+                      <span class="radio-card-meta">60 phút · 600.000đ / buổi</span>
+                    </span>
+                  </label>
+
+                  <label class="radio-card">
+                    <input type="radio" name="package" value="Tái Tạo Sâu Toàn Diện — 90 phút (800.000đ)" data-duration="90" checked>
+                    <span class="radio-card-box">
+                      <span class="radio-card-title">Tái Tạo Sâu Toàn Diện</span>
+                      <span class="radio-card-meta">90 phút · 800.000đ · Phổ biến nhất</span>
+                    </span>
+                  </label>
+
+                  <label class="radio-card">
+                    <input type="radio" name="package" value="Trị Liệu Chuyên Sâu — 120 phút (1.000.000đ)" data-duration="120">
+                    <span class="radio-card-box">
+                      <span class="radio-card-title">Trị Liệu Chuyên Sâu</span>
+                      <span class="radio-card-meta">120 phút · 1.000.000đ / buổi</span>
+                    </span>
+                  </label>
+                </div>
+
+                <p class="package-consult-hint">
+                  Muốn đăng ký Gói 4 buổi linh hoạt?
+                  <a href="https://zalo.me/0566031915" target="_blank" rel="noopener noreferrer" class="package-consult-link" data-consult-4pack="true">
+                    Nhắn Zalo để được tư vấn lộ trình riêng.
+                  </a>
+                </p>
+              </fieldset>
+
+              <div class="form-group">
+                <label for="booking-date" class="form-label">Ngày dự kiến <span class="required-mark">*</span></label>
+                <input type="date" id="booking-date" name="date" class="form-input" required>
+              </div>
+
+              <!-- Bảng cập nhật lịch trống trực quan trong ngày (09:00 – 21:00) -->
+              <div class="availability-board" aria-live="polite">
+                <div class="availability-head">
+                  <div class="availability-title-wrap">
+                    <h4 class="availability-title" id="availability-date-heading">Lịch trống trong ngày (09:00 – 21:00)</h4>
+                  </div>
+                  <div class="availability-legend">
+                    <span class="legend-item"><span class="legend-swatch swatch-free"></span>Trống</span>
+                    <span class="legend-item"><span class="legend-swatch swatch-booked"></span>Đã kín lịch</span>
+                    <span class="legend-item"><span class="legend-swatch swatch-selected"></span>Giờ bạn chọn</span>
+                  </div>
+                </div>
+
+                <div class="timeline-track-wrap">
+                  <div class="timeline-track" id="timeline-track">
+                    <div class="timeline-gridlines" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
+                  <div class="timeline-hours" aria-hidden="true">
+                    <span>09:00</span>
+                    <span>11:00</span>
+                    <span>13:00</span>
+                    <span>15:00</span>
+                    <span>17:00</span>
+                    <span>19:00</span>
+                    <span>21:00</span>
+                  </div>
+                </div>
+
+                <div class="booked-tags-row" id="booked-tags-row"></div>
+              </div>
+
+              <!-- Chọn giờ bắt đầu theo giờ chẵn (09:00 – 20:00) & hiển thị giờ kết thúc tự động -->
+              <div class="form-group flexible-time-panel">
+                <div class="time-calculated-banner" id="time-calculated-banner">
+                  <span id="time-calc-status">Khung giờ dự kiến cho buổi của bạn:</span>
+                  <span class="time-calc-range" id="time-calc-range">15:00 – 16:30 (90 phút)</span>
+                </div>
+
+                <div>
+                  <span class="form-label">Chọn giờ bắt đầu (khung giờ chẵn từ 09:00 – 20:00) <span class="required-mark">*</span></span>
+                  <div class="quick-times-grid" id="quick-times-grid"></div>
+                </div>
+              </div>
+
+              <!-- Khung lưu ý về thời gian giữ lịch & thay đổi lịch hẹn -->
+              <div class="policy-notice-box" role="note">
+                <p class="policy-notice-title">Lưu ý về thời gian giữ lịch &amp; thay đổi lịch hẹn (Mô hình riêng tư 1–1):</p>
+                <ul class="policy-notice-list">
+                  <li><strong>Thay đổi / Dời lịch hẹn:</strong> Quý khách vui lòng thông báo trước tối thiểu 01 tiếng (60 phút) so với giờ hẹn để L Well hỗ trợ sắp xếp lại khung giờ phù hợp.</li>
+                  <li><strong>Khách trải nghiệm lần đầu:</strong> Phòng giữ lịch tối đa 30 phút kể từ giờ hẹn; quá 30 phút lịch hẹn sẽ tự động hủy và quý khách vui lòng đặt lại sang khung giờ trống khác.</li>
+                  <li><strong>Khách gói liệu trình (từ 4 buổi):</strong> Nếu đến muộn tối đa 30 phút, quý khách được hỗ trợ dời sang ngày gần nhất / khung giờ trống khác, hoặc tiếp tục trải nghiệm trong phần thời gian còn lại của buổi hẹn.</li>
+                </ul>
+              </div>
+
+              <p class="form-error" id="step-1-error" role="alert" hidden></p>
+
+              <div class="step-actions step-actions-end">
+                <button type="button" class="btn btn-primary" data-next-step="2">Tiếp tục khảo sát thể trạng →</button>
+              </div>
+            </div>
+
+            <!-- ==================== BƯỚC 2 ==================== -->
+            <div class="form-step" data-step-panel="2" hidden>
+              <div class="step-heading">
+                <h3>Bước 2 · Khảo sát nhanh thể trạng</h3>
+                <p>Thông tin gọn gàng giúp chuyên viên hiểu rõ cơ thể bạn và chuẩn bị lực giãn an toàn ngay từ phút đầu.</p>
+              </div>
+
+              <div class="survey-columns">
+                <!-- Nhóm A: Chỉ số & Thói quen sinh hoạt -->
+                <div class="survey-card">
+                  <h4 class="survey-group-title">Nhóm A · Chỉ số &amp; Thói quen sinh hoạt</h4>
+
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="birth-year" class="form-label">Năm sinh</label>
+                      <input type="number" id="birth-year" name="birthYear" class="form-input" min="1940" max="2015" placeholder="VD: 1995">
+                    </div>
+
+                    <fieldset class="form-group">
+                      <legend class="form-label">Giới tính</legend>
+                      <div class="inline-pills">
+                        <label class="pill-choice">
+                          <input type="radio" name="gender" value="Nam">
+                          <span>Nam</span>
+                        </label>
+                        <label class="pill-choice">
+                          <input type="radio" name="gender" value="Nữ" checked>
+                          <span>Nữ</span>
+                        </label>
+                        <label class="pill-choice">
+                          <input type="radio" name="gender" value="Khác">
+                          <span>Khác</span>
+                        </label>
+                      </div>
+                    </fieldset>
+                  </div>
+
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="client-height" class="form-label">Chiều cao (cm)</label>
+                      <input type="number" id="client-height" name="height" class="form-input" min="120" max="220" placeholder="VD: 165">
+                    </div>
+
+                    <div class="form-group">
+                      <label for="client-weight" class="form-label">Cân nặng (kg)</label>
+                      <input type="number" id="client-weight" name="weight" class="form-input" min="30" max="180" placeholder="VD: 58">
+                    </div>
+                  </div>
+
+                  <fieldset class="form-group" style="margin-bottom: 0;">
+                    <legend class="form-label">Nghề nghiệp &amp; Đặc thù tư thế</legend>
+                    <div class="inline-pills">
+                      <label class="pill-choice">
+                        <input type="radio" name="postureHabit" value="Ngồi máy tính > 6h" checked>
+                        <span>Ngồi máy tính &gt; 6h</span>
+                      </label>
+                      <label class="pill-choice">
+                        <input type="radio" name="postureHabit" value="Đứng & di chuyển nhiều">
+                        <span>Đứng &amp; di chuyển nhiều</span>
+                      </label>
+                      <label class="pill-choice">
+                        <input type="radio" name="postureHabit" value="Chơi thể thao cường độ cao">
+                        <span>Chơi thể thao cường độ cao</span>
+                      </label>
+                      <label class="pill-choice">
+                        <input type="radio" name="postureHabit" value="Khác">
+                        <span>Khác</span>
+                      </label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <!-- Nhóm B: Vùng đau nhức & Mức độ hiện tại -->
+                <div class="survey-card">
+                  <h4 class="survey-group-title">Nhóm B · Vùng đau nhức &amp; Mức độ hiện tại</h4>
+
+                  <fieldset class="form-group">
+                    <legend class="form-label">Vùng cơ đang căng mỏi (chọn nhiều)</legend>
+                    <div class="inline-pills">
+                      <label class="pill-choice pill-choice-accent">
+                        <input type="checkbox" name="areas" value="Cổ vai gáy" checked>
+                        <span>Cổ vai gáy</span>
+                      </label>
+                      <label class="pill-choice pill-choice-accent">
+                        <input type="checkbox" name="areas" value="Lưng trên & bả vai">
+                        <span>Lưng trên &amp; bả vai</span>
+                      </label>
+                      <label class="pill-choice pill-choice-accent">
+                        <input type="checkbox" name="areas" value="Thắt lưng">
+                        <span>Thắt lưng</span>
+                      </label>
+                      <label class="pill-choice pill-choice-accent">
+                        <input type="checkbox" name="areas" value="Hông & đùi">
+                        <span>Hông &amp; đùi</span>
+                      </label>
+                      <label class="pill-choice pill-choice-accent">
+                        <input type="checkbox" name="areas" value="Gối & bắp chân">
+                        <span>Gối &amp; bắp chân</span>
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <div class="slider-header">
+                      <label for="tension-level" class="form-label">Mức độ căng mỏi hiện tại</label>
+                      <div class="slider-readout">
+                        <strong id="tension-value">6</strong><span>/10</span>
+                        <em id="tension-desc">Căng mỏi rõ rệt</em>
+                      </div>
+                    </div>
+                    <input type="range" id="tension-level" name="tension" min="1" max="10" value="6" class="tension-slider">
+                    <div class="slider-scale" aria-hidden="true">
+                      <span>1 · Nhẹ</span>
+                      <span>5 · Căng vừa</span>
+                      <span>10 · Bó cứng nhiều</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Nhóm C: Sàng lọc an toàn & Ghi chú riêng -->
+              <div class="survey-card-full">
+                <h4 class="survey-group-title">Nhóm C · Sàng lọc an toàn &amp; Ghi chú riêng</h4>
+
+                <fieldset class="form-group">
+                  <legend class="form-label">Có tiền sử chấn thương / thoát vị đĩa đệm / phẫu thuật / đang mang thai không?</legend>
+                  <div class="inline-pills">
+                    <label class="pill-choice">
+                      <input type="radio" name="safetyCheck" value="Không có vấn đề đặc biệt" checked>
+                      <span>Không có vấn đề đặc biệt</span>
+                    </label>
+                    <label class="pill-choice">
+                      <input type="radio" name="safetyCheck" value="Có — ghi chú bên dưới">
+                      <span>Có — ghi chú bên dưới</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="booking-notes" class="form-label">Ghi chú ngắn (tùy chọn)</label>
+                  <textarea
+                    id="booking-notes"
+                    name="notes"
+                    rows="3"
+                    class="form-textarea"
+                    placeholder="Vị trí chấn thương cũ, lực giãn mong muốn (Nhẹ nhàng / Vừa phải / Sâu) hoặc lưu ý riêng..."
+                  ></textarea>
+                </div>
+              </div>
+
+              <div class="step-actions">
+                <button type="button" class="btn btn-outline" data-prev-step="1">← Quay lại Bước 1</button>
+                <button type="button" class="btn btn-primary" data-next-step="3">Tiếp tục nhập liên hệ →</button>
+              </div>
+            </div>
+
+            <!-- ==================== BƯỚC 3 ==================== -->
+            <div class="form-step" data-step-panel="3" hidden>
+              <div class="step-heading">
+                <h3>Bước 3 · Thông tin liên hệ &amp; Xác nhận lịch hẹn</h3>
+                <p>Nhập thông tin của bạn để hệ thống tự động lưu hồ sơ, khóa khung giờ trống và gửi thư xác nhận kèm địa chỉ Hoàng Quốc Việt qua Email.</p>
+              </div>
+
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label for="client-name" class="form-label">Họ và tên <span class="required-mark">*</span></label>
+                  <input type="text" id="client-name" name="fullName" class="form-input" placeholder="VD: Nguyễn Minh Anh" autocomplete="name" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="client-phone" class="form-label">Số điện thoại / Zalo <span class="required-mark">*</span></label>
+                  <input type="tel" id="client-phone" name="phone" class="form-input" placeholder="VD: 0912 345 678" autocomplete="tel" inputmode="tel" maxlength="12" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="client-email" class="form-label">Email nhận xác nhận <span class="required-mark">*</span></label>
+                  <input type="email" id="client-email" name="email" class="form-input" placeholder="VD: ban@gmail.com" autocomplete="email" required>
+                </div>
+              </div>
+
+              <p class="form-error" id="step-3-error" role="alert" hidden></p>
+
+              <div class="step-actions">
+                <button type="button" class="btn btn-outline" data-prev-step="2">← Quay lại Bước 2</button>
+                <button type="submit" class="btn btn-primary" id="generate-booking-btn">Xác nhận &amp; Gửi lịch hẹn</button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Hộp kết quả phiếu đặt lịch -->
+          <div class="booking-summary-box" id="booking-summary-box" hidden aria-live="polite">
+            <div class="booking-confirmed-banner" id="booking-confirmed-banner">
+              <div id="booking-confirmed-main">Đã ghi nhận yêu cầu giữ lịch và khóa khung giờ trên hệ thống.</div>
+              <div class="booking-sync-meta" id="booking-sync-meta"></div>
+            </div>
+
+            <div class="summary-header">
+              <div>
+                <p class="eyebrow">PHIẾU ĐẶT LỊCH &amp; KHẢO SÁT THỂ TRẠNG</p>
+                <h3 id="summary-code-heading">Phiếu đặt lịch L Well</h3>
+              </div>
+              <button type="button" class="text-edit-btn" id="edit-booking-btn">Đặt thêm lịch mới</button>
+            </div>
+
+            <pre class="summary-preview" id="summary-preview-text"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       CHÂN TRANG GỌN GÀNG (#1F1713)
+       ================================================================= -->
+  <footer class="booking-footer bg-dark">
+    <div class="container booking-footer-inner">
+      <div class="booking-footer-brand">
+        <a href="index.html" aria-label="L Well — Trang chủ">
+          <img src="logo.png" alt="Logo L Well phiên bản sáng màu" class="footer-logo-img" height="46">
+        </a>
+        <p class="booking-footer-copy">
+          <strong>L Well</strong> — Không Gian Giãn Cơ &amp; Phục Hồi Vận Động 1–1<br>
+          Tầng 2, số 61A, ngõ 5 Hoàng Quốc Việt, phường Nghĩa Đô, Hà Nội · 09:00 – 21:00
+        </p>
+      </div>
+
+      <div class="booking-footer-links">
+        <a href="tel:0559863838">Hotline: 0559 863 838</a>
+        <a href="https://zalo.me/0566031915" target="_blank" rel="noopener noreferrer">Zalo: 0566 031 915</a>
+        <a href="mailto:lwell.contactt@gmail.com">lwell.contactt@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* =====================================================================
+       CẤU HÌNH TÍCH HỢP TỰ ĐỘNG (GOOGLE SHEETS 2 CHIỀU & EMAILJS)
+       ===================================================================== */
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyADP3Wghp0COJ6FSPm2fkJDfYJpnSNHVvXO8tVImLVKLWDNlpJ78snPp-UwyH5jFid/exec';
+    const EMAILJS_PUBLIC_KEY = 'HMnUlnlK2jzzo6-uu';
+    const EMAILJS_SERVICE_ID = 'service_ztaw6ec';
+    const EMAILJS_TEMPLATE_ID = 'template_34crzy5';
+
+    if (typeof emailjs !== 'undefined' && EMAILJS_PUBLIC_KEY) {
+      emailjs.init(EMAILJS_PUBLIC_KEY);
+    }
+
+    const SITE_CONFIG = {
+      brandName: 'L Well',
+      zaloUrl: 'https://zalo.me/0566031915',
+      contactEmail: 'lwell.contactt@gmail.com',
+      address: 'Tầng 2, số 61A, ngõ 5 Hoàng Quốc Việt, phường Nghĩa Đô, Hà Nội',
+      hours: '09:00 – 21:00 tất cả các ngày trong tuần',
+      consult4PackGreeting:
+        'Chào L Well, mình muốn tư vấn đăng ký Gói 4 buổi Lộ Trình Khai Mở Định Kỳ.',
+      defaultBookedSlots: [
+        { start: '12:00', end: '14:00', label: 'Đã đặt' },
+        { start: '17:00', end: '19:00', label: 'Đã đặt' }
+      ]
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initHeaderScroll();
+      initConsult4PackLinks();
+      applyUrlPackageParam();
+      initBookingSystem();
+    });
+
+    function initHeaderScroll() {
+      const header = document.getElementById('site-header');
+      const updateHeaderScroll = () => {
+        if (header) header.classList.toggle('is-scrolled', window.scrollY > 16);
+      };
+      updateHeaderScroll();
+      window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+    }
+
+    async function copyTextToClipboard(text) {
+      if (!text) return false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (_) {
+        // Fallback textarea bên dưới
+      }
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (_) {
+        ok = false;
+      }
+      document.body.removeChild(temp);
+      return ok;
+    }
+
+    function initConsult4PackLinks() {
+      document.querySelectorAll('[data-consult-4pack="true"]').forEach((link) => {
+        link.addEventListener('click', () => {
+          copyTextToClipboard(SITE_CONFIG.consult4PackGreeting);
+        });
+      });
+    }
+
+    /* =====================================================================
+       ĐỌC THAM SỐ URL (?goi=60 / ?goi=90 / ?goi=120) ĐỂ CHỌN SẴN ĐÚNG GÓI
+       ===================================================================== */
+    function applyUrlPackageParam() {
+      const params = new URLSearchParams(window.location.search);
+      const goiParam = (params.get('goi') || '').trim();
+      if (!['60', '90', '120'].includes(goiParam)) return;
+
+      const radio = document.querySelector(`input[name="package"][data-duration="${goiParam}"]`);
+      const noticeEl = document.getElementById('booking-package-notice');
+      if (radio) {
+        radio.checked = true;
+        if (noticeEl) {
+          noticeEl.textContent = `Đã chọn sẵn gói: ${radio.value}. Mời bạn kiểm tra lịch trống và chọn khung giờ chẵn bên dưới.`;
+          noticeEl.hidden = false;
+        }
+      }
+    }
+
+    /* =====================================================================
+       HỆ THỐNG ĐẶT HẸN 3 BƯỚC + ĐỒNG BỘ GOOGLE SHEETS 2 CHIỀU + EMAILJS
+       ===================================================================== */
+    function initBookingSystem() {
+      const STORAGE_KEY = 'lwell_booked_slots_v3';
+      const OPEN_MIN = 9 * 60;   // 09:00
+      const CLOSE_MIN = 21 * 60; // 21:00
+      const TOTAL_MIN = CLOSE_MIN - OPEN_MIN; // 720 phút (12 giờ)
+      const WHOLE_HOURS = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]; // 09:00 – 20:00
+
+      const form = document.getElementById('booking-form');
+      const stepPanels = Array.from(document.querySelectorAll('[data-step-panel]'));
+      const stepperNodes = Array.from(document.querySelectorAll('[data-goto-step]'));
+      const dateInput = document.getElementById('booking-date');
+      const availabilityHeading = document.getElementById('availability-date-heading');
+      const timelineTrack = document.getElementById('timeline-track');
+      const bookedTagsRow = document.getElementById('booked-tags-row');
+      const quickTimesGrid = document.getElementById('quick-times-grid');
+      const calcBanner = document.getElementById('time-calculated-banner');
+      const calcStatus = document.getElementById('time-calc-status');
+      const calcRange = document.getElementById('time-calc-range');
+      const tensionSlider = document.getElementById('tension-level');
+      const tensionValueEl = document.getElementById('tension-value');
+      const tensionDescEl = document.getElementById('tension-desc');
+      const step1Error = document.getElementById('step-1-error');
+      const step3Error = document.getElementById('step-3-error');
+      const submitBtn = document.getElementById('generate-booking-btn');
+      const summaryBox = document.getElementById('booking-summary-box');
+      const summaryPreview = document.getElementById('summary-preview-text');
+      const summaryCodeHeading = document.getElementById('summary-code-heading');
+      const confirmedMain = document.getElementById('booking-confirmed-main');
+      const syncMetaEl = document.getElementById('booking-sync-meta');
+      const editBookingBtn = document.getElementById('edit-booking-btn');
+
+      if (!form || !stepPanels.length) return;
+
+      let currentStep = 1;
+      let selectedStartTime = '15:00';
+      let generatedMessage = '';
+      const remoteBookedCache = {}; // Lưu lịch đọc ngầm từ Google Sheets theo ngày (YYYY-MM-DD)
+
+      const hasGoogleScript = () => Boolean(GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.trim().startsWith('http'));
+      const hasEmailJS = () =>
+        Boolean(
+          EMAILJS_PUBLIC_KEY.trim() &&
+          EMAILJS_SERVICE_ID.trim() &&
+          EMAILJS_TEMPLATE_ID.trim()
+        );
+
+      const toMinutes = (hhmm) => {
+        if (!hhmm || !String(hhmm).includes(':')) return null;
+        const [h, m] = String(hhmm).trim().split(':').map(Number);
+        if (Number.isNaN(h) || Number.isNaN(m)) return null;
+        return h * 60 + m;
+      };
+
+      const toHHMM = (mins) => {
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+      };
+
+      const formatVietnameseDate = (isoDate) => {
+        const parts = (isoDate || '').split('-').map(Number);
+        if (parts.length !== 3) return isoDate;
+        const d = new Date(parts[0], parts[1] - 1, parts[2]);
+        const weekdays = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+        return `${weekdays[d.getDay()]}, ${String(parts[2]).padStart(2, '0')}/${String(parts[1]).padStart(2, '0')}/${parts[0]}`;
+      };
+
+      const loadLocalBookings = () => {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        } catch (_) {
+          return {};
+        }
+      };
+
+      const saveLocalBookingSlot = (dateStr, startStr, endStr, label) => {
+        if (hasGoogleScript()) {
+          if (!Array.isArray(remoteBookedCache[dateStr])) remoteBookedCache[dateStr] = [];
+          remoteBookedCache[dateStr].push({ start: startStr, end: endStr, label });
+          return;
+        }
+        const store = loadLocalBookings();
+        if (!Array.isArray(store[dateStr])) store[dateStr] = [];
+        store[dateStr].push({ start: startStr, end: endStr, label });
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+        } catch (_) {
+          // Bỏ qua nếu trình duyệt chặn storage
+        }
+      };
+
+      const getBookedSlotsForDate = (dateStr) => {
+        let slots = [];
+        if (hasGoogleScript()) {
+          slots = Array.isArray(remoteBookedCache[dateStr]) ? [...remoteBookedCache[dateStr]] : [];
+        } else {
+          const saved = loadLocalBookings();
+          const localForDate = Array.isArray(saved[dateStr]) ? saved[dateStr] : [];
+          slots = [...SITE_CONFIG.defaultBookedSlots, ...localForDate];
+        }
+        return slots
+          .filter((s) => toMinutes(s.start) !== null && toMinutes(s.end) !== null)
+          .sort((a, b) => toMinutes(a.start) - toMinutes(b.start));
+      };
+
+      // Chiều ĐỌC lịch trống chạy ngầm từ Google Sheets (doGet)
+      const fetchRemoteSlotsForDate = async (dateStr) => {
+        if (!dateStr) return;
+        if (!hasGoogleScript()) {
+          renderAvailabilityBoard(true);
+          return;
+        }
+
+        try {
+          const url = `${GOOGLE_SCRIPT_URL.trim()}?date=${encodeURIComponent(dateStr)}&_t=${Date.now()}`;
+          const res = await fetch(url, { method: 'GET' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const list = Array.isArray(data.bookedSlots) ? data.bookedSlots : [];
+          remoteBookedCache[dateStr] = list.map((item) => ({
+            start: String(item.start || '').slice(0, 5),
+            end: String(item.end || '').slice(0, 5),
+            label: item.label || 'Đã đặt'
+          }));
+        } catch (_) {
+          // Giữ giao diện tĩnh tại nếu mạng tạm gián đoạn
+        }
+        renderAvailabilityBoard(true);
+      };
+
+      const getSelectedDuration = () => {
+        const checked = form.querySelector('input[name="package"]:checked');
+        return Number(checked?.dataset.duration || 90);
+      };
+
+      const checkSlotConflict = (startMin, endMin, bookedSlots) => {
+        if (startMin === null || endMin === null) {
+          return { ok: false, reason: 'Vui lòng chọn một khung giờ bắt đầu còn trống.' };
+        }
+        if (startMin < OPEN_MIN) {
+          return { ok: false, reason: 'L Well bắt đầu phục vụ từ 09:00.' };
+        }
+        if (endMin > CLOSE_MIN) {
+          const duration = endMin - startMin;
+          const latestStart = toHHMM(CLOSE_MIN - duration);
+          return {
+            ok: false,
+            reason: `Với gói ${duration} phút, giờ bắt đầu muộn nhất là ${latestStart} để kết thúc trước 21:00.`
+          };
+        }
+
+        const conflict = bookedSlots.find((slot) => {
+          const s = toMinutes(slot.start);
+          const e = toMinutes(slot.end);
+          return startMin < e && endMin > s;
+        });
+
+        if (conflict) {
+          return {
+            ok: false,
+            reason: `Khung giờ ${toHHMM(startMin)} – ${toHHMM(endMin)} bị vướng lịch đã đặt (${conflict.start} – ${conflict.end}).`
+          };
+        }
+        return { ok: true, reason: '' };
+      };
+
+      const findFirstAvailableWholeHour = (duration, bookedSlots) => {
+        for (const hr of WHOLE_HOURS) {
+          const s = hr * 60;
+          if (checkSlotConflict(s, s + duration, bookedSlots).ok) {
+            return toHHMM(s);
+          }
+        }
+        return '';
+      };
+
+      if (dateInput) {
+        const today = new Date();
+        const tomorrow = new Date(today);
+        tomorrow.setDate(today.getDate() + 1);
+        const toIso = (d) =>
+          `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        dateInput.min = toIso(today);
+        dateInput.value = toIso(tomorrow);
+      }
+
+      const renderAvailabilityBoard = (autoFallback = false) => {
+        const dateVal = dateInput ? dateInput.value : '';
+        const bookedSlots = getBookedSlotsForDate(dateVal);
+        const duration = getSelectedDuration();
+
+        let startMin = toMinutes(selectedStartTime);
+        let endMin = startMin !== null ? startMin + duration : null;
+        let check = checkSlotConflict(startMin, endMin, bookedSlots);
+
+        if (autoFallback && !check.ok) {
+          const fallback = findFirstAvailableWholeHour(duration, bookedSlots);
+          selectedStartTime = fallback;
+          startMin = toMinutes(selectedStartTime);
+          endMin = startMin !== null ? startMin + duration : null;
+          check = checkSlotConflict(startMin, endMin, bookedSlots);
+        }
+
+        if (availabilityHeading) {
+          availabilityHeading.textContent = dateVal
+            ? `Lịch trống ngày ${formatVietnameseDate(dateVal)} (09:00 – 21:00)`
+            : 'Lịch trống trong ngày (09:00 – 21:00)';
+        }
+
+        if (timelineTrack) {
+          timelineTrack.querySelectorAll('.timeline-block').forEach((el) => el.remove());
+
+          bookedSlots.forEach((slot) => {
+            const s = Math.max(OPEN_MIN, toMinutes(slot.start));
+            const e = Math.min(CLOSE_MIN, toMinutes(slot.end));
+            if (e <= s) return;
+
+            const block = document.createElement('div');
+            block.className = 'timeline-block timeline-block-booked';
+            block.style.left = `${((s - OPEN_MIN) / TOTAL_MIN) * 100}%`;
+            block.style.width = `${((e - s) / TOTAL_MIN) * 100}%`;
+            block.title = `${slot.start} – ${slot.end} · ${slot.label}`;
+            block.textContent = `${slot.start}–${slot.end}`;
+            timelineTrack.appendChild(block);
+          });
+
+          if (startMin !== null && endMin !== null && check.ok) {
+            const selBlock = document.createElement('div');
+            selBlock.className = 'timeline-block timeline-block-selected';
+            selBlock.style.left = `${((startMin - OPEN_MIN) / TOTAL_MIN) * 100}%`;
+            selBlock.style.width = `${Math.max(4, ((endMin - startMin) / TOTAL_MIN) * 100)}%`;
+            selBlock.textContent = `${toHHMM(startMin)}–${toHHMM(endMin)}`;
+            timelineTrack.appendChild(selBlock);
+          }
+        }
+
+        if (bookedTagsRow) {
+          bookedTagsRow.innerHTML = '';
+          const labelSpan = document.createElement('span');
+          labelSpan.className = 'booked-tags-label';
+          labelSpan.textContent = 'Khung giờ đã kín:';
+          bookedTagsRow.appendChild(labelSpan);
+
+          if (!bookedSlots.length) {
+            const emptyPill = document.createElement('span');
+            emptyPill.className = 'booked-pill booked-pill-empty';
+            emptyPill.textContent = 'Hiện còn trống toàn bộ khung giờ trong ngày';
+            bookedTagsRow.appendChild(emptyPill);
+          } else {
+            bookedSlots.forEach((slot) => {
+              const pill = document.createElement('span');
+              pill.className = 'booked-pill';
+              pill.textContent = `${slot.start} – ${slot.end} · ${slot.label}`;
+              bookedTagsRow.appendChild(pill);
+            });
+          }
+        }
+
+        if (calcBanner && calcStatus && calcRange) {
+          calcBanner.classList.toggle('is-conflict', !check.ok);
+          if (check.ok) {
+            calcStatus.textContent = 'Khung giờ còn trống bạn đã chọn:';
+            calcRange.textContent = `${toHHMM(startMin)} – ${toHHMM(endMin)} (${duration} phút)`;
+          } else {
+            calcStatus.textContent = 'Ngày này không còn khung giờ trống phù hợp cho thời lượng đã chọn. Vui lòng đổi ngày khác.';
+            calcRange.textContent = 'Hết khung giờ trống';
+          }
+        }
+
+        if (quickTimesGrid) {
+          quickTimesGrid.innerHTML = '';
+          WHOLE_HOURS.forEach((hour) => {
+            const mins = hour * 60;
+            const label = toHHMM(mins);
+            const endLabel = toHHMM(mins + duration);
+            const slotCheck = checkSlotConflict(mins, mins + duration, bookedSlots);
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'time-chip-btn';
+            btn.textContent = label;
+
+            if (!slotCheck.ok) {
+              btn.disabled = true;
+              btn.classList.add('is-booked');
+              btn.title = slotCheck.reason;
+            } else {
+              if (selectedStartTime === label) btn.classList.add('is-selected');
+              btn.title = `Chọn khung giờ ${label} – ${endLabel} (${duration} phút)`;
+              btn.addEventListener('click', () => {
+                selectedStartTime = label;
+                renderAvailabilityBoard(false);
+                showError(step1Error, '');
+              });
+            }
+            quickTimesGrid.appendChild(btn);
+          });
+        }
+
+        return check;
+      };
+
+      form.querySelectorAll('input[name="package"]').forEach((radio) => {
+        radio.addEventListener('change', () => renderAvailabilityBoard(true));
+      });
+      if (dateInput) {
+        dateInput.addEventListener('change', () => fetchRemoteSlotsForDate(dateInput.value));
+      }
+
+      const updateTensionReadout = () => {
+        if (!tensionSlider) return;
+        const val = Number(tensionSlider.value);
+        if (tensionValueEl) tensionValueEl.textContent = String(val);
+
+        let desc = 'Căng mỏi vừa phải';
+        if (val <= 2) desc = 'Nhẹ, muốn giãn cơ phòng ngừa';
+        else if (val <= 4) desc = 'Mỏi nhẹ sau làm việc / vận động';
+        else if (val <= 6) desc = 'Căng mỏi rõ rệt';
+        else if (val <= 8) desc = 'Căng cứng nhiều, hạn chế biên độ';
+        else desc = 'Rất bó cứng, cần giải phóng sâu';
+        if (tensionDescEl) tensionDescEl.textContent = desc;
+      };
+
+      if (tensionSlider) {
+        updateTensionReadout();
+        tensionSlider.addEventListener('input', updateTensionReadout);
+      }
+
+      const showError = (el, message) => {
+        if (!el) return;
+        el.textContent = message;
+        el.hidden = !message;
+      };
+
+      const EMAIL_DOMAIN_TYPOS = {
+        'gmai.com': 'gmail.com',
+        'gmial.com': 'gmail.com',
+        'gmal.com': 'gmail.com',
+        'gamil.com': 'gmail.com',
+        'gmail.con': 'gmail.com',
+        'gmail.co': 'gmail.com',
+        'gmail.vn': 'gmail.com',
+        'yaho.com': 'yahoo.com',
+        'yahoo.con': 'yahoo.com',
+        'hotmai.com': 'hotmail.com',
+        'iclould.com': 'icloud.com',
+        'outlok.com': 'outlook.com'
+      };
+
+      const normalizeVietnamesePhone = (rawPhone) => {
+        const trimmed = String(rawPhone || '').trim();
+        // Chặn nếu có chữ cái hoặc ký tự không hợp lệ (chỉ cho phép số, khoảng trắng, ., -, và dấu + ở đầu)
+        if (!trimmed || !/^\+?[\d\s.-]+$/.test(trimmed)) return '';
+        let cleaned = trimmed.replace(/[\s.-]+/g, '');
+        if (cleaned.startsWith('+84')) {
+          cleaned = '0' + cleaned.slice(3);
+        } else if (cleaned.startsWith('84')) {
+          cleaned = '0' + cleaned.slice(2);
+        }
+        return cleaned;
+      };
+
+      const nameInputEl = document.getElementById('client-name');
+      const phoneInputEl = document.getElementById('client-phone');
+      const emailInputEl = document.getElementById('client-email');
+
+      // Chặn nhập chữ cái trực tiếp ở ô Số điện thoại / Zalo
+      if (phoneInputEl) {
+        phoneInputEl.addEventListener('input', () => {
+          const filtered = phoneInputEl.value
+            .replace(/[^+\d\s.-]/g, '')
+            .replace(/(?!^)\+/g, '');
+          if (phoneInputEl.value !== filtered) {
+            phoneInputEl.value = filtered;
+          }
+          showError(step3Error, '');
+        });
+      }
+      if (nameInputEl) {
+        nameInputEl.addEventListener('input', () => showError(step3Error, ''));
+      }
+      if (emailInputEl) {
+        emailInputEl.addEventListener('input', () => showError(step3Error, ''));
+      }
+
+      const validateStep = (stepNumber) => {
+        if (stepNumber === 1) {
+          const selectedPkg = form.querySelector('input[name="package"]:checked');
+          const dateVal = dateInput ? dateInput.value.trim() : '';
+          if (!selectedPkg) {
+            showError(step1Error, 'Vui lòng chọn một gói buổi trải nghiệm.');
+            return false;
+          }
+          if (!dateVal) {
+            showError(step1Error, 'Vui lòng chọn ngày dự kiến.');
+            if (dateInput) dateInput.focus();
+            return false;
+          }
+          const slotCheck = renderAvailabilityBoard(false);
+          if (!slotCheck.ok) {
+            showError(step1Error, slotCheck.reason);
+            return false;
+          }
+          showError(step1Error, '');
+          return true;
+        }
+
+        if (stepNumber === 3) {
+          const nameInput = document.getElementById('client-name');
+          const phoneInput = document.getElementById('client-phone');
+          const emailInput = document.getElementById('client-email');
+          const fullName = nameInput ? nameInput.value.trim() : '';
+          const rawPhone = phoneInput ? phoneInput.value.trim() : '';
+          const normalizedPhone = normalizeVietnamesePhone(rawPhone);
+          const emailVal = emailInput ? emailInput.value.trim() : '';
+
+          if (fullName.length < 2) {
+            showError(step3Error, 'Vui lòng nhập họ và tên của bạn.');
+            if (nameInput) nameInput.focus();
+            return false;
+          }
+
+          // Kiểm tra đúng đủ 10 số di động Việt Nam (đầu số 03, 05, 07, 08, 09)
+          if (!/^0[35789]\d{8}$/.test(normalizedPhone)) {
+            showError(step3Error, 'Vui lòng nhập đúng số điện thoại di động.');
+            if (phoneInput) phoneInput.focus();
+            return false;
+          }
+
+          // Bắt buộc nhập Email đúng định dạng cơ bản
+          if (!emailVal) {
+            showError(step3Error, 'Vui lòng nhập địa chỉ Email nhận xác nhận đặt lịch.');
+            if (emailInput) emailInput.focus();
+            return false;
+          }
+
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
+            showError(step3Error, 'Địa chỉ Email chưa đúng định dạng (VD: tenban@gmail.com). Vui lòng kiểm tra lại.');
+            if (emailInput) emailInput.focus();
+            return false;
+          }
+
+          // Kiểm tra lỗi gõ nhầm tên miền email phổ biến
+          const emailDomain = (emailVal.split('@')[1] || '').toLowerCase();
+          const suggestedDomain = EMAIL_DOMAIN_TYPOS[emailDomain];
+          if (suggestedDomain) {
+            showError(
+              step3Error,
+              `Có vẻ bạn gõ nhầm tên miền email. Ý bạn có phải là @${suggestedDomain} không? Vui lòng kiểm tra lại để nhận được thư xác nhận.`
+            );
+            if (emailInput) emailInput.focus();
+            return false;
+          }
+
+          showError(step3Error, '');
+          return true;
+        }
+        return true;
+      };
+
+      const goToStep = (targetStep) => {
+        currentStep = targetStep;
+        if (summaryBox) summaryBox.hidden = true;
+        form.hidden = false;
+
+        stepPanels.forEach((panel) => {
+          const isActive = Number(panel.dataset.stepPanel) === targetStep;
+          panel.hidden = !isActive;
+          panel.classList.toggle('is-active', isActive);
+        });
+
+        stepperNodes.forEach((node) => {
+          const nodeStep = Number(node.dataset.gotoStep);
+          node.classList.toggle('is-active', nodeStep === targetStep);
+          node.classList.toggle('is-completed', nodeStep < targetStep);
+          if (nodeStep === targetStep) node.setAttribute('aria-current', 'step');
+          else node.removeAttribute('aria-current');
+        });
+      };
+
+      form.querySelectorAll('[data-next-step]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextStep = Number(btn.dataset.nextStep);
+          if (validateStep(currentStep)) goToStep(nextStep);
+        });
+      });
+
+      form.querySelectorAll('[data-prev-step]').forEach((btn) => {
+        btn.addEventListener('click', () => goToStep(Number(btn.dataset.prevStep)));
+      });
+
+      stepperNodes.forEach((node) => {
+        node.addEventListener('click', () => {
+          const targetStep = Number(node.dataset.gotoStep);
+          if (targetStep <= currentStep) {
+            goToStep(targetStep);
+          } else if (targetStep === currentStep + 1 && validateStep(currentStep)) {
+            goToStep(targetStep);
+          } else if (targetStep === 3 && validateStep(1)) {
+            goToStep(3);
+          }
+        });
+      });
+
+      // Chiều GHI lịch lên Google Sheets (doPost)
+      const postBookingToGoogleSheets = async (payload) => {
+        if (!hasGoogleScript()) return { sent: false, reason: 'not_configured' };
+        try {
+          await fetch(GOOGLE_SCRIPT_URL.trim(), {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          return { sent: true };
+        } catch (err) {
+          return { sent: false, reason: err?.message || 'network_error' };
+        }
+      };
+
+      // Tự động gửi Phiếu đặt lịch & Khảo sát thể trạng tới Email khách qua EmailJS SDK
+      const sendClientConfirmationEmail = async (payload) => {
+        if (!payload.email || payload.email === 'Không cung cấp') {
+          return { sent: false, reason: 'no_email' };
+        }
+        if (!hasEmailJS()) {
+          return { sent: false, reason: 'not_configured' };
+        }
+
+        const templateParams = {
+          to_email: payload.email,
+          booking_id: payload.bookingCode,
+          message: payload.fullSummary
+        };
+
+        try {
+          if (typeof emailjs !== 'undefined' && typeof emailjs.send === 'function') {
+            await emailjs.send(
+              EMAILJS_SERVICE_ID.trim(),
+              EMAILJS_TEMPLATE_ID.trim(),
+              templateParams
+            );
+            return { sent: true, reason: '' };
+          }
+
+          const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              service_id: EMAILJS_SERVICE_ID.trim(),
+              template_id: EMAILJS_TEMPLATE_ID.trim(),
+              user_id: EMAILJS_PUBLIC_KEY.trim(),
+              template_params: templateParams
+            })
+          });
+          return { sent: res.ok, reason: res.ok ? '' : `HTTP ${res.status}` };
+        } catch (err) {
+          return { sent: false, reason: err?.text || err?.message || 'network_error' };
+        }
+      };
+
+      // Submit Bước 3: Lưu Google Sheets + Gửi Email xác nhận + Khóa lịch + Hiển thị phiếu
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!validateStep(1)) {
+          goToStep(1);
+          return;
+        }
+        if (!validateStep(3)) return;
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Đang gửi lịch hẹn...';
+        }
+
+        const pkg = form.querySelector('input[name="package"]:checked')?.value || '';
+        const duration = getSelectedDuration();
+        const dateIso = dateInput ? dateInput.value : '';
+        const dateFormatted = formatVietnameseDate(dateIso);
+        const startMin = toMinutes(selectedStartTime);
+        const endMin = startMin + duration;
+        const startStr = toHHMM(startMin);
+        const endStr = toHHMM(endMin);
+
+        const birthYear = document.getElementById('birth-year')?.value.trim() || 'Chưa cung cấp';
+        const gender = form.querySelector('input[name="gender"]:checked')?.value || 'Chưa chọn';
+        const height = document.getElementById('client-height')?.value.trim();
+        const weight = document.getElementById('client-weight')?.value.trim();
+        const bodyMetrics = `${height ? height + ' cm' : '—'} / ${weight ? weight + ' kg' : '—'}`;
+        const postureHabit = form.querySelector('input[name="postureHabit"]:checked')?.value || 'Chưa chọn';
+
+        const selectedAreas = Array.from(form.querySelectorAll('input[name="areas"]:checked')).map((c) => c.value);
+        const areasText = selectedAreas.length ? selectedAreas.join(', ') : 'Chưa chọn cụ thể';
+        const tensionVal = tensionSlider ? tensionSlider.value : '6';
+        const tensionLabel = tensionDescEl ? tensionDescEl.textContent : '';
+
+        const safetyCheck = form.querySelector('input[name="safetyCheck"]:checked')?.value || 'Không có vấn đề đặc biệt';
+        const notesVal = document.getElementById('booking-notes')?.value.trim() || 'Không có ghi chú thêm';
+
+        const fullName = document.getElementById('client-name')?.value.trim() || '';
+        const phone = document.getElementById('client-phone')?.value.trim() || '';
+        const rawEmail = document.getElementById('client-email')?.value.trim() || '';
+        const emailDisplay = rawEmail || 'Không cung cấp';
+
+        const randomCode = String(Math.floor(100 + Math.random() * 900));
+        const dateCode = dateIso.replace(/-/g, '').slice(2);
+        const bookingCode = `LW-${dateCode}-${randomCode}`;
+
+        generatedMessage = [
+          `PHIẾU ĐẶT LỊCH 1–1 · L WELL`,
+          `Mã đặt hẹn: ${bookingCode}`,
+          '──────────────────',
+          `• Khách hàng: ${fullName}`,
+          `• SĐT / Zalo: ${phone}`,
+          `• Email: ${emailDisplay}`,
+          `• Gói buổi: ${pkg}`,
+          `• Ngày hẹn: ${dateFormatted}`,
+          `• Khung giờ: ${startStr} – ${endStr} (${duration} phút)`,
+          `• Địa chỉ: ${SITE_CONFIG.address}`,
+          '──────────────────',
+          `KHẢO SÁT THỂ TRẠNG:`,
+          `• Năm sinh / Giới tính: ${birthYear} / ${gender}`,
+          `• Chiều cao / Cân nặng: ${bodyMetrics}`,
+          `• Đặc thù tư thế: ${postureHabit}`,
+          `• Vùng cơ căng mỏi: ${areasText}`,
+          `• Mức độ căng mỏi: ${tensionVal}/10 (${tensionLabel})`,
+          `• Sàng lọc an toàn: ${safetyCheck}`,
+          `• Ghi chú riêng: ${notesVal}`,
+          '──────────────────',
+          `LƯU Ý GIỮ LỊCH & THAY ĐỔI LỊCH (1–1):`,
+          `• Thay đổi / dời lịch: báo trước tối thiểu 01 tiếng (60 phút).`,
+          `• Khách lần đầu: giữ lịch tối đa 30 phút (quá 30 phút tự động hủy để đặt lại khung giờ khác).`,
+          `• Khách gói liệu trình (từ 4 buổi): đến muộn tối đa 30 phút được hỗ trợ dời khung giờ trống khác hoặc trải nghiệm phần thời gian còn lại.`
+        ].join('\n');
+
+        const payload = {
+          bookingCode,
+          fullName,
+          phone,
+          email: rawEmail,
+          packageName: pkg,
+          duration,
+          dateIso,
+          dateFormatted,
+          startTime: startStr,
+          endTime: endStr,
+          timeRange: `${startStr} – ${endStr}`,
+          birthYear,
+          gender,
+          bodyMetrics,
+          postureHabit,
+          areas: areasText,
+          tension: `${tensionVal}/10 (${tensionLabel})`,
+          safetyCheck,
+          notes: notesVal,
+          status: 'Đã đặt',
+          fullSummary: generatedMessage
+        };
+
+        const [, emailResult] = await Promise.all([
+          postBookingToGoogleSheets(payload),
+          sendClientConfirmationEmail(payload)
+        ]);
+
+        saveLocalBookingSlot(dateIso, startStr, endStr, 'Đã đặt');
+        renderAvailabilityBoard(true);
+
+        if (summaryPreview) summaryPreview.textContent = generatedMessage;
+        if (summaryCodeHeading) summaryCodeHeading.textContent = `Mã đặt hẹn: ${bookingCode}`;
+        if (confirmedMain) {
+          confirmedMain.textContent = `Đã ghi nhận yêu cầu giữ lịch khung giờ ${startStr} – ${endStr} (${dateFormatted}) và khóa khung giờ trên bảng lịch.`;
+        }
+
+        if (syncMetaEl) {
+          if (rawEmail && emailResult.sent) {
+            syncMetaEl.textContent = `✓ Đã gửi Phiếu đặt lịch & Khảo sát thể trạng về email ${rawEmail} của bạn.`;
+            syncMetaEl.hidden = false;
+          } else if (rawEmail && emailResult.reason !== 'not_configured') {
+            syncMetaEl.textContent = `• Chưa gửi được thư tự động tới ${rawEmail} — bạn vui lòng lưu lại mã đặt hẹn ${bookingCode} bên dưới.`;
+            syncMetaEl.hidden = false;
+          } else {
+            syncMetaEl.textContent = '';
+            syncMetaEl.hidden = true;
+          }
+        }
+
+        stepperNodes.forEach((node) => {
+          node.classList.remove('is-active');
+          node.classList.add('is-completed');
+          node.removeAttribute('aria-current');
+        });
+
+        form.hidden = true;
+        if (summaryBox) {
+          summaryBox.hidden = false;
+          summaryBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Xác nhận & Gửi lịch hẹn';
+        }
+      });
+
+      if (editBookingBtn) {
+        editBookingBtn.addEventListener('click', () => {
+          goToStep(1);
+          renderAvailabilityBoard(true);
+        });
+      }
+
+      // Render trước lập tức theo gói đã chọn từ URL, sau đó đồng bộ ngầm lịch trống từ Google Sheets
+      renderAvailabilityBoard(true);
+      fetchRemoteSlotsForDate(dateInput ? dateInput.value : '');
+    }
+  </script>
+</body>
+</html>

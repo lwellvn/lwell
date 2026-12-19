@@ -1,0 +1,3625 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L Well — Không Gian Giãn Cơ &amp; Phục Hồi Vận Động 1–1 | Hoàng Quốc Việt, Hà Nội</title>
+  <meta name="description" content="L Well là không gian giãn cơ trị liệu và phục hồi vận động riêng tư 1–1 tại Tầng 2, số 61A, ngõ 5 Hoàng Quốc Việt, phường Nghĩa Đô, Hà Nội. Triết lý Thấu · Chạm · Mở · An giúp giải phóng cơ co rút và trả lại sự tự do cho từng chuyển động.">
+  <meta name="theme-color" content="#EFE8DD">
+
+  <!-- Google Fonts: Lora (600, 700) & Be Vietnam Pro (400, 500, 600, 700) hỗ trợ đầy đủ tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <style>
+    /* =====================================================================
+       L WELL — BOUTIQUE WELLNESS DESIGN SYSTEM (SINGLE-FILE EDITION)
+       Thương hiệu giãn cơ & phục hồi vận động riêng tư 1–1
+       Châm ngôn: THẤU · CHẠM · MỞ · AN
+       ===================================================================== */
+    :root {
+      --bg-cream: #EFE8DD;
+      --bg-beige: #DFD2C0;
+      --bg-highlight: #F7F2EA;
+      --bg-placeholder: #E7DDD0;
+      --bg-dark: #1F1713;
+      --bg-dark-elevated: #2A201B;
+      --bg-dark-soft: #332721;
+
+      --text-primary: #1F1713;
+      --text-secondary: #4A3B32;
+      --text-on-dark: #EFE8DD;
+      --text-on-dark-muted: #D5C8B7;
+      --accent: #9E6236;
+      --accent-hover: #87512A;
+      --accent-light: #C88A55;
+      --accent-soft: rgba(158, 98, 54, 0.14);
+
+      --border-subtle: rgba(31, 23, 19, 0.12);
+      --border-accent: rgba(158, 98, 54, 0.45);
+      --border-on-dark: rgba(239, 232, 221, 0.14);
+      --border-footer-divider: #3A2E27;
+
+      --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      --container-max: 1220px;
+      --header-height: 86px;
+      --radius-sm: 6px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+
+      --shadow-soft: 0 14px 36px rgba(31, 23, 19, 0.07);
+      --shadow-card: 0 18px 44px rgba(31, 23, 19, 0.09);
+      --shadow-dark: 0 22px 52px rgba(15, 10, 8, 0.34);
+
+      --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-fast: 0.24s var(--ease-calm);
+      --transition-med: 0.42s var(--ease-calm);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-height) + 12px);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      background-color: var(--bg-cream);
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    fieldset {
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      background: var(--bg-dark);
+      color: var(--text-on-dark);
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      z-index: 9999;
+      transition: top var(--transition-fast);
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    /* =====================================================================
+       CONTAINER & NỀN TẦNG
+       ===================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+    }
+
+    .section {
+      padding: clamp(4.75rem, 8.5vw, 7.5rem) 0;
+      position: relative;
+    }
+
+    .bg-cream,
+    .bg-beige {
+      background-color: var(--bg-cream);
+      color: var(--text-secondary);
+    }
+
+    .bg-dark {
+      background-color: var(--bg-dark);
+      color: var(--text-on-dark);
+    }
+
+    /* =====================================================================
+       TYPOGRAPHY
+       ===================================================================== */
+    h1,
+    h2,
+    h3,
+    h4 {
+      margin: 0;
+      color: var(--text-primary);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+    }
+
+    .eyebrow {
+      margin: 0 0 1rem;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      line-height: 1.5;
+    }
+
+    .eyebrow-light {
+      color: var(--accent-light);
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 1.25rem;
+    }
+
+    .title-light {
+      color: var(--text-on-dark);
+    }
+
+    .section-lead {
+      margin: 0;
+      font-size: clamp(0.98rem, 1.25vw, 1.06rem);
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    .lead-light {
+      color: var(--text-on-dark-muted);
+    }
+
+    .section-header-center {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto clamp(2.75rem, 5vw, 4rem);
+    }
+
+    .section-header-left {
+      max-width: 620px;
+    }
+
+    /* =====================================================================
+       BUTTONS
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.92rem 1.75rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        border-color var(--transition-fast),
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+      text-align: center;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background-color: var(--bg-dark);
+      color: var(--text-on-dark);
+      border-color: var(--bg-dark);
+    }
+
+    .btn-primary:hover {
+      background-color: #32251E;
+      border-color: #32251E;
+      box-shadow: 0 10px 24px rgba(31, 23, 19, 0.18);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text-primary);
+      border-color: var(--accent);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--accent);
+      color: var(--text-on-dark);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: var(--text-on-dark);
+      border-color: var(--accent);
+    }
+
+    .btn-accent:hover {
+      background-color: #B47344;
+      border-color: #B47344;
+      box-shadow: 0 10px 24px rgba(158, 98, 54, 0.28);
+    }
+
+    /* =====================================================================
+       KHUNG TRỐNG CHỜ THAY ẢNH (PLACEHOLDER BOX)
+       ===================================================================== */
+    .photo-placeholder {
+      margin: 0;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-placeholder);
+      border: 1.5px dashed var(--accent);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.75rem;
+      text-align: center;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .photo-placeholder:hover {
+      background-color: #E3D7C7;
+    }
+
+    .photo-placeholder.has-photo {
+      padding: 0;
+      border-style: solid;
+      border-color: var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+
+    .photo-placeholder.has-photo .placeholder-inner {
+      display: none;
+    }
+
+    .placeholder-real-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .placeholder-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+      max-width: 340px;
+    }
+
+    .placeholder-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: rgba(158, 98, 54, 0.12);
+      border: 1px solid rgba(158, 98, 54, 0.32);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.25rem;
+    }
+
+    .placeholder-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .placeholder-title {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .placeholder-path {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background-color: rgba(239, 232, 221, 0.85);
+      border: 1px solid rgba(158, 98, 54, 0.24);
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-pill);
+      word-break: break-word;
+    }
+
+    .placeholder-size {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      opacity: 0.85;
+    }
+
+    /* =====================================================================
+       STICKY HEADER
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(239, 232, 221, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(31, 23, 19, 0.07);
+      transition: box-shadow var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .site-header.is-scrolled {
+      background-color: rgba(239, 232, 221, 0.98);
+      box-shadow: 0 8px 28px rgba(31, 23, 19, 0.07);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      min-height: var(--header-height);
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      padding: 6px 0;
+    }
+
+    .brand-logo-img {
+      height: 68px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .main-nav {
+      margin-left: auto;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: clamp(1.1rem, 2.2vw, 2rem);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 0.35rem 0;
+      transition: color var(--transition-fast);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1.5px;
+      background-color: var(--accent);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform var(--transition-fast);
+    }
+
+    .nav-link:hover,
+    .nav-link.is-active {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.is-active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .btn-header {
+      padding: 0.68rem 1.3rem;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 42px;
+      height: 42px;
+      padding: 0 9px;
+      background: transparent;
+      border: 1.5px solid rgba(31, 23, 19, 0.22);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .hamburger-line {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background-color: var(--text-primary);
+      border-radius: 2px;
+      transition: transform var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    .mobile-menu-toggle[aria-expanded='true'] .hamburger-line:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .mobile-menu-toggle[aria-expanded='true'] .hamburger-line:nth-child(2) {
+      opacity: 0;
+    }
+
+    .mobile-menu-toggle[aria-expanded='true'] .hamburger-line:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-nav-drawer {
+      background-color: var(--bg-cream);
+      border-top: 1px solid var(--border-subtle);
+      box-shadow: 0 18px 40px rgba(31, 23, 19, 0.12);
+    }
+
+    .mobile-nav-inner {
+      display: flex;
+      flex-direction: column;
+      padding-top: 1rem;
+      padding-bottom: 1.5rem;
+    }
+
+    .mobile-nav-link {
+      padding: 0.85rem 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      border-bottom: 1px solid rgba(31, 23, 19, 0.08);
+    }
+
+    .mobile-nav-link:last-of-type {
+      border-bottom: none;
+    }
+
+    .mobile-nav-cta {
+      margin-top: 1rem;
+      width: 100%;
+    }
+
+    /* =====================================================================
+       TẦNG 1: HERO (ẢNH NỀN TOÀN SECTION + LỚP PHỦ KEM MỜ #EFE8DD)
+       ===================================================================== */
+    .section-hero {
+      padding-top: clamp(4.25rem, 8vw, 6.75rem);
+      padding-bottom: clamp(4.25rem, 7.5vw, 6.5rem);
+      background-color: var(--bg-cream);
+      background-image:
+        linear-gradient(to right, rgba(239, 232, 221, 0.78) 0%, rgba(239, 232, 221, 0.40) 40%, rgba(239, 232, 221, 0) 65%),
+        url('images/hero-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .hero-content {
+      max-width: 680px;
+    }
+
+    .hero-content .eyebrow {
+      font-size: 0.9rem;
+      letter-spacing: 0.18em;
+    }
+
+    .hero-title {
+      font-size: clamp(2.35rem, 4.4vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.16;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-lead {
+      margin: 0 0 2.25rem;
+      font-size: clamp(1rem, 1.3vw, 1.08rem);
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.78;
+      max-width: 600px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .section-hero .btn-outline {
+      background-color: rgba(239, 232, 221, 0.55);
+    }
+
+    .section-hero .btn-outline:hover {
+      background-color: var(--accent);
+    }
+
+    .hero-metrics {
+      max-width: 780px;
+      margin-top: clamp(3rem, 5.5vw, 4.5rem);
+      padding-top: clamp(1.85rem, 3.2vw, 2.5rem);
+      border-top: 1px solid rgba(31, 23, 19, 0.16);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem 2.5rem;
+    }
+
+    .metric-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .metric-value {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .metric-label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* =====================================================================
+       TẦNG 2: SỰ ĐỒNG CẢM & KHÁC BIỆT CHUYÊN MÔN (#EFE8DD)
+       ===================================================================== */
+    .difference-intro-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: clamp(2rem, 4.5vw, 4rem);
+      align-items: center;
+      margin-bottom: clamp(2.75rem, 5vw, 4rem);
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1.5rem, 3vw, 2.25rem);
+      align-items: stretch;
+    }
+
+    .compare-card {
+      border-radius: var(--radius-md);
+      padding: clamp(1.75rem, 3.2vw, 2.6rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .compare-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .compare-card-standard {
+      background-color: rgba(247, 242, 234, 0.52);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .compare-card-lwell {
+      background-color: var(--bg-highlight);
+      border: 1.5px solid var(--accent);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .compare-card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .compare-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .compare-tag-accent {
+      color: var(--accent);
+    }
+
+    .compare-title {
+      font-size: clamp(1.3rem, 2vw, 1.55rem);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .compare-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+    }
+
+    .compare-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.68;
+    }
+
+    .compare-card-lwell .compare-list li {
+      color: var(--text-primary);
+    }
+
+    .compare-icon {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .compare-icon-muted {
+      background-color: rgba(74, 59, 50, 0.12);
+      color: var(--text-secondary);
+    }
+
+    .compare-icon-accent {
+      background-color: var(--accent);
+      color: var(--text-on-dark);
+    }
+
+    /* =====================================================================
+       TẦNG 3: TRIẾT LÝ CỐT LÕI TƯƠNG TÁC (#EFE8DD)
+       ===================================================================== */
+    .philosophy-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .philosophy-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.35rem;
+      padding: 1.35rem 1.35rem 1.4rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-highlight);
+      border: 1.5px solid rgba(31, 23, 19, 0.1);
+      text-align: left;
+      cursor: pointer;
+      transition:
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+    }
+
+    .philosophy-tab:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .philosophy-tab.is-active {
+      background-color: var(--bg-dark);
+      border-color: var(--bg-dark);
+      box-shadow: var(--shadow-card);
+    }
+
+    .tab-index {
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+    }
+
+    .philosophy-tab.is-active .tab-index {
+      color: var(--accent-light);
+    }
+
+    .tab-word {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--text-primary);
+    }
+
+    .philosophy-tab.is-active .tab-word {
+      color: var(--text-on-dark);
+    }
+
+    .tab-short {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .philosophy-tab.is-active .tab-short {
+      color: var(--text-on-dark-muted);
+    }
+
+    .philosophy-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(2rem, 4vw, 3.5rem);
+      align-items: center;
+      background-color: var(--bg-highlight);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.75rem, 3.8vw, 3rem);
+      box-shadow: var(--shadow-soft);
+      transition: opacity 0.22s ease;
+    }
+
+    .philosophy-panel.is-switching {
+      opacity: 0.45;
+    }
+
+    .philosophy-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .philosophy-step-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent-soft);
+    }
+
+    .philosophy-duration {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .philosophy-panel-title {
+      font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 1.15rem;
+    }
+
+    .philosophy-panel-desc {
+      margin: 0 0 1.6rem;
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.78;
+    }
+
+    .philosophy-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .philosophy-highlight-item {
+      background-color: var(--bg-cream);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.1rem;
+    }
+
+    .highlight-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .highlight-text {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .philosophy-panel-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .text-step-btn {
+      background: transparent;
+      border: 0;
+      padding: 0.4rem 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: color var(--transition-fast);
+    }
+
+    .text-step-btn:hover {
+      color: var(--accent);
+    }
+
+    .step-counter {
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+    }
+
+    /* =====================================================================
+       TẦNG 4: KHÔNG GIAN & CHUẨN MỰC RIÊNG TƯ (#1F1713) — GỌN GÀNG, SANG TRỌNG
+       ===================================================================== */
+    .space-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.5rem, 2.8vw, 2.15rem);
+      align-items: stretch;
+    }
+
+    .space-card {
+      background-color: var(--bg-dark-elevated);
+      border: 1px solid var(--border-on-dark);
+      border-radius: var(--radius-md);
+      padding: clamp(1.85rem, 3vw, 2.4rem);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .space-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(200, 138, 85, 0.55);
+    }
+
+    .space-card-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--accent-light);
+      margin-bottom: 0.85rem;
+    }
+
+    .space-card-title {
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--text-on-dark);
+      margin-bottom: 0.95rem;
+      line-height: 1.35;
+    }
+
+    .space-card-desc {
+      margin: 0 0 1.6rem;
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--text-on-dark-muted);
+      line-height: 1.75;
+      flex: 1;
+    }
+
+    .space-toggle-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1.05rem;
+      border-radius: var(--radius-sm);
+      background-color: transparent;
+      border: 1px solid rgba(200, 138, 85, 0.55);
+      color: var(--text-on-dark);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .space-toggle-btn:hover,
+    .space-toggle-btn[aria-expanded='true'] {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .toggle-symbol {
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+
+    .space-detail-panel {
+      margin-top: 1.25rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border-on-dark);
+    }
+
+    .space-detail-panel p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-on-dark-muted);
+      line-height: 1.72;
+    }
+
+    /* =====================================================================
+       TẦNG 5: 4 LỰA CHỌN BUỔI TRẢI NGHIỆM (#DFD2C0)
+       ===================================================================== */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(1.15rem, 2vw, 1.5rem);
+      align-items: stretch;
+    }
+
+    .package-card {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem 1.45rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .package-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .package-card-accent {
+      border: 1.5px solid var(--accent);
+      background-color: var(--bg-highlight);
+    }
+
+    .package-card-featured {
+      background-color: var(--bg-dark);
+      color: var(--text-on-dark);
+      border-color: var(--bg-dark);
+      box-shadow: var(--shadow-dark);
+    }
+
+    .package-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .package-duration {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .package-card-featured .package-duration {
+      color: var(--accent-light);
+    }
+
+    .package-subtitle-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .package-badge-popular {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 0.28rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent);
+      color: var(--text-on-dark);
+    }
+
+    .package-name {
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.45rem;
+      line-height: 1.32;
+    }
+
+    .package-card-featured .package-name {
+      color: var(--text-on-dark);
+    }
+
+    .package-price {
+      margin: 0 0 1.15rem;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .package-card-featured .package-price {
+      color: #E3B68D;
+    }
+
+    .package-desc {
+      margin: 0 0 1.35rem;
+      font-size: 0.89rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      line-height: 1.68;
+    }
+
+    .package-card-featured .package-desc {
+      color: var(--text-on-dark-muted);
+    }
+
+    .package-features {
+      list-style: none;
+      margin: 0 0 1.65rem;
+      padding: 1.15rem 0 0;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex: 1;
+    }
+
+    .package-card-featured .package-features {
+      border-top-color: var(--border-on-dark);
+    }
+
+    .package-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    .package-card-featured .package-features li {
+      color: var(--text-on-dark);
+    }
+
+    .check-mark {
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .package-card-featured .check-mark {
+      color: var(--accent-light);
+    }
+
+    .package-select-btn {
+      width: 100%;
+      margin-top: auto;
+      padding: 0.82rem 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    /* =====================================================================
+       TẦNG 6: ĐẶT HẸN 3 BƯỚC + TIMELINE LỊCH TRỐNG + KHẢO SÁT (#EFE8DD)
+       ===================================================================== */
+    .booking-steps-summary {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.45rem 0.85rem;
+    }
+
+    .step-arrow {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .booking-wrapper {
+      max-width: 920px;
+      margin: 0 auto;
+      background-color: var(--bg-highlight);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.6rem, 4vw, 3rem);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stepper-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 2.25rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .stepper-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: transparent;
+      border: 0;
+      padding: 0.35rem 0.25rem;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-weight: 500;
+      transition: color var(--transition-fast);
+    }
+
+    .stepper-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(31, 23, 19, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .stepper-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .stepper-node.is-active {
+      color: var(--text-primary);
+    }
+
+    .stepper-node.is-active .stepper-num {
+      background-color: var(--bg-dark);
+      border-color: var(--bg-dark);
+      color: var(--text-on-dark);
+    }
+
+    .stepper-node.is-completed .stepper-num {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--text-on-dark);
+    }
+
+    .stepper-line {
+      flex: 1;
+      height: 1.5px;
+      background-color: rgba(31, 23, 19, 0.14);
+      min-width: 24px;
+    }
+
+    .booking-notice {
+      margin-bottom: 1.5rem;
+      padding: 0.85rem 1.15rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .step-heading {
+      margin-bottom: 1.75rem;
+    }
+
+    .step-heading h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .step-heading p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    .form-group {
+      margin-bottom: 1.45rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .required-mark {
+      color: var(--accent);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 0.82rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(31, 23, 19, 0.2);
+      background-color: var(--bg-cream);
+      color: var(--text-primary);
+      font-weight: 500;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: #FAF6F0;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 88px;
+    }
+
+    /* Radio cards cho 3 gói theo giờ */
+    .radio-cards-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .package-consult-hint {
+      margin: 0.85rem 0 0;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .package-consult-link {
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .package-consult-link:hover {
+      color: var(--text-primary);
+    }
+
+    .radio-card {
+      cursor: pointer;
+      display: block;
+    }
+
+    .radio-card input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .radio-card-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      height: 100%;
+      padding: 0.95rem 1.05rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(31, 23, 19, 0.16);
+      background-color: var(--bg-cream);
+      transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .radio-card-title {
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .radio-card-meta {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .radio-card input:checked + .radio-card-box {
+      border-color: var(--accent);
+      background-color: var(--bg-dark);
+      box-shadow: 0 10px 22px rgba(31, 23, 19, 0.14);
+    }
+
+    .radio-card input:checked + .radio-card-box .radio-card-title {
+      color: var(--text-on-dark);
+    }
+
+    .radio-card input:checked + .radio-card-box .radio-card-meta {
+      color: #E3B68D;
+    }
+
+    .radio-card input:focus-visible + .radio-card-box {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Bảng lịch trống trong ngày (Timeline 09:00 – 21:00) */
+    .availability-board {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .availability-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .availability-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.75rem;
+    }
+
+    .availability-title {
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .availability-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .swatch-free {
+      background-color: var(--bg-highlight);
+      border: 1px solid rgba(31, 23, 19, 0.22);
+    }
+
+    .swatch-booked {
+      background-color: #6B574B;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(239, 232, 221, 0.22),
+        rgba(239, 232, 221, 0.22) 4px,
+        transparent 4px,
+        transparent 8px
+      );
+      border: 1px solid #4A3B32;
+    }
+
+    .swatch-selected {
+      background-color: var(--accent);
+      border: 1px solid var(--accent-hover);
+    }
+
+    .timeline-track-wrap {
+      margin-bottom: 0.95rem;
+    }
+
+    .timeline-track {
+      position: relative;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-highlight);
+      border: 1px solid rgba(31, 23, 19, 0.16);
+      overflow: hidden;
+    }
+
+    .timeline-gridlines {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      pointer-events: none;
+    }
+
+    .timeline-gridlines span {
+      border-right: 1px dashed rgba(31, 23, 19, 0.09);
+    }
+
+    .timeline-gridlines span:last-child {
+      border-right: 0;
+    }
+
+    .timeline-block {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: left 0.25s var(--ease-calm), width 0.25s var(--ease-calm);
+    }
+
+    .timeline-block-booked {
+      background-color: #5C493E;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(239, 232, 221, 0.2),
+        rgba(239, 232, 221, 0.2) 5px,
+        transparent 5px,
+        transparent 10px
+      );
+      color: var(--text-on-dark);
+      z-index: 2;
+    }
+
+    .timeline-block-selected {
+      background-color: rgba(158, 98, 54, 0.9);
+      color: var(--text-on-dark);
+      border: 1px solid var(--bg-dark);
+      z-index: 3;
+    }
+
+    .timeline-block-selected.is-conflict {
+      background-color: rgba(164, 48, 36, 0.9);
+      border-color: #7D261C;
+    }
+
+    .timeline-hours {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.4rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .booked-tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+    }
+
+    .booked-tags-label {
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .booked-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background-color: #4A3B32;
+      color: var(--text-on-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .booked-pill-empty {
+      background-color: rgba(158, 98, 54, 0.14);
+      color: var(--text-primary);
+    }
+
+    /* Bộ chọn giờ bắt đầu chẵn (09:00 – 20:00) */
+    .flexible-time-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .time-calculated-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      padding: 0.82rem 1.05rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-cream);
+      border: 1.5px solid var(--border-accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .time-calculated-banner.is-conflict {
+      background-color: rgba(158, 54, 42, 0.1);
+      border-color: rgba(158, 54, 42, 0.5);
+      color: #7D261C;
+    }
+
+    .time-calc-range {
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .time-calculated-banner.is-conflict .time-calc-range {
+      color: #7D261C;
+    }
+
+    .quick-times-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    .time-chip-btn {
+      padding: 0.62rem 0.45rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(31, 23, 19, 0.18);
+      background-color: var(--bg-cream);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .time-chip-btn:hover:not(:disabled):not(.is-selected) {
+      border-color: var(--accent);
+      background-color: #F5EEE4;
+    }
+
+    .time-chip-btn.is-selected,
+    .time-chip-btn.is-selected:hover {
+      background-color: var(--bg-dark);
+      border-color: var(--bg-dark);
+      color: var(--text-on-dark);
+      box-shadow: 0 6px 14px rgba(31, 23, 19, 0.16);
+    }
+
+    .time-chip-btn:disabled,
+    .time-chip-btn.is-booked {
+      background-color: rgba(74, 59, 50, 0.1);
+      border-color: rgba(74, 59, 50, 0.18);
+      color: rgba(74, 59, 50, 0.55);
+      text-decoration: line-through;
+      opacity: 0.58;
+      cursor: not-allowed;
+    }
+
+    /* Khung lưu ý giữ lịch & thay đổi lịch hẹn (Bước 1) */
+    .policy-notice-box {
+      margin: 0 0 1.4rem;
+      padding: 1rem 1.25rem;
+      background-color: #E7DDD0;
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.72;
+    }
+
+    .policy-notice-title {
+      margin: 0 0 0.45rem;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .policy-notice-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .policy-notice-list li strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Bố cục khảo sát Bước 2 (chia nhóm thoáng mắt) */
+    .survey-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.35rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .survey-card {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.3rem;
+    }
+
+    .survey-card-full {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.3rem;
+    }
+
+    .survey-group-title {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 1rem;
+    }
+
+    .survey-card .form-input,
+    .survey-card-full .form-textarea {
+      background-color: var(--bg-highlight);
+    }
+
+    .inline-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill-choice {
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .pill-choice input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .pill-choice span {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.52rem 0.92rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid rgba(31, 23, 19, 0.18);
+      background-color: var(--bg-highlight);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: all var(--transition-fast);
+    }
+
+    .pill-choice input:checked + span {
+      background-color: var(--bg-dark);
+      border-color: var(--bg-dark);
+      color: var(--text-on-dark);
+    }
+
+    .pill-choice-accent input:checked + span {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--text-on-dark);
+    }
+
+    .pill-choice input:focus-visible + span {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .slider-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.4rem 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .slider-header .form-label {
+      margin-bottom: 0;
+    }
+
+    .slider-readout {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.3rem;
+      color: var(--text-primary);
+    }
+
+    .slider-readout strong {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .slider-readout em {
+      font-style: normal;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-left: 0.25rem;
+    }
+
+    .tension-slider {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .slider-scale {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .form-error {
+      margin: 0 0 1.25rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      background-color: rgba(158, 54, 42, 0.1);
+      border: 1px solid rgba(158, 54, 42, 0.35);
+      color: #7D261C;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .step-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.9rem;
+      margin-top: 1.65rem;
+      padding-top: 1.45rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .step-actions-end {
+      justify-content: flex-end;
+    }
+
+    /* Phiếu tóm tắt đặt lịch (Bước 3 kết quả) */
+    .booking-summary-box {
+      margin-top: 0.5rem;
+    }
+
+    .booking-confirmed-banner {
+      margin-bottom: 1.25rem;
+      padding: 1rem 1.2rem;
+      border-radius: 10px;
+      background-color: rgba(158, 98, 54, 0.14);
+      border-left: 3.5px solid var(--accent);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .booking-sync-meta {
+      margin-top: 0.4rem;
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .summary-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .summary-header .eyebrow {
+      margin-bottom: 0.35rem;
+    }
+
+    .summary-header h3 {
+      font-size: 1.38rem;
+    }
+
+    .text-edit-btn {
+      background: transparent;
+      border: 0;
+      padding: 0.35rem 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+
+    .summary-preview {
+      margin: 0;
+      padding: 1.35rem 1.45rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-cream);
+      border: 1.5px solid var(--border-accent);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      line-height: 1.76;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* =====================================================================
+       TẦNG 7A: FAQ (#DFD2C0)
+       ===================================================================== */
+    .faq-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: clamp(2.25rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+
+    .faq-intro {
+      position: sticky;
+      top: calc(var(--header-height) + 28px);
+    }
+
+    .faq-contact-note {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .faq-zalo-link {
+      font-weight: 700;
+      color: var(--text-primary);
+      border-bottom: 1.5px solid var(--accent);
+      align-self: flex-start;
+      padding-bottom: 2px;
+      transition: color var(--transition-fast);
+    }
+
+    .faq-zalo-link:hover {
+      color: var(--accent);
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .faq-item {
+      background-color: rgba(247, 242, 234, 0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color var(--transition-fast);
+    }
+
+    .faq-item:has(.faq-question[aria-expanded='true']) {
+      border-color: var(--accent);
+      background-color: var(--bg-highlight);
+    }
+
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding: 1.2rem 1.35rem;
+      background: transparent;
+      border: 0;
+      text-align: left;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.5;
+      cursor: pointer;
+    }
+
+    .faq-icon {
+      position: relative;
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .faq-icon::before,
+    .faq-icon::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 14px;
+      height: 2px;
+      background-color: var(--accent);
+      transform: translate(-50%, -50%);
+      transition: transform var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    .faq-icon::after {
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+
+    .faq-question[aria-expanded='true'] .faq-icon::after {
+      transform: translate(-50%, -50%) rotate(0deg);
+      opacity: 0;
+    }
+
+    .faq-answer {
+      padding: 0 1.35rem 1.3rem;
+    }
+
+    .faq-answer p {
+      margin: 0;
+      font-size: 0.93rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    /* =====================================================================
+       TẦNG 7B: FOOTER — BỐ CỤC 2 TẦNG TRÊN/DƯỚI (#1F1713)
+       ===================================================================== */
+    .site-footer {
+      padding: clamp(4.25rem, 7vw, 5.75rem) 0 2.25rem;
+      color: var(--text-on-dark);
+    }
+
+    /* Tầng trên: 2 cột 50% – 50% */
+    .footer-top-tier {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(2.5rem, 5vw, 4.5rem);
+      padding-bottom: 2.75rem;
+      border-bottom: 1px solid var(--border-footer-divider);
+      align-items: start;
+    }
+
+    .footer-logo-link {
+      display: inline-block;
+      margin-bottom: 1.15rem;
+    }
+
+    /* Chuyển logo tối màu sang phiên bản sáng màu kem #EFE8DD trên nền tối */
+    .footer-logo-img {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+      filter: brightness(0) saturate(100%) invert(94%) sepia(11%) saturate(420%) hue-rotate(348deg) brightness(102%) contrast(98%);
+    }
+
+    .footer-slogan {
+      margin: 0 0 0.85rem;
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--text-on-dark);
+      line-height: 1.45;
+    }
+
+    .footer-brand-desc {
+      margin: 0 0 1.25rem;
+      font-size: 0.93rem;
+      color: var(--text-on-dark-muted);
+      line-height: 1.74;
+      max-width: 500px;
+    }
+
+    .footer-motto-line {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: var(--accent-light);
+    }
+
+    .footer-heading {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-on-dark);
+      margin-bottom: 1.45rem;
+    }
+
+    .footer-info-block {
+      margin-bottom: 1.4rem;
+    }
+
+    .footer-info-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .footer-info-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-info-text {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--text-on-dark);
+      line-height: 1.65;
+    }
+
+    /* Tầng dưới: 4 thẻ liên hệ nằm ngang + mạng xã hội + bản quyền */
+    .footer-bottom-tier {
+      padding-top: 2.5rem;
+    }
+
+    .footer-connect-heading {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      margin: 0 0 1.35rem;
+    }
+
+    .footer-contact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .footer-contact-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 1.2rem 1.15rem;
+      border-radius: var(--radius-md);
+      background-color: rgba(239, 232, 221, 0.04);
+      border: 1px solid var(--border-on-dark);
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .footer-contact-card:hover {
+      border-color: rgba(200, 138, 85, 0.5);
+      background-color: rgba(239, 232, 221, 0.065);
+    }
+
+    .contact-card-top {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .contact-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: rgba(158, 98, 54, 0.22);
+      color: #E3B68D;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-on-dark-muted);
+      line-height: 1.3;
+    }
+
+    .contact-value-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 0.35rem;
+      flex: 1;
+    }
+
+    .contact-value {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-on-dark);
+      word-break: break-word;
+      transition: color var(--transition-fast);
+    }
+
+    .contact-value:hover {
+      color: #E3B68D;
+    }
+
+    .contact-sep {
+      color: var(--text-on-dark-muted);
+    }
+
+    .contact-quick-btn {
+      align-self: flex-start;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid rgba(239, 232, 221, 0.28);
+      color: var(--text-on-dark);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .contact-quick-btn:hover {
+      background-color: var(--text-on-dark);
+      color: var(--bg-dark);
+      border-color: var(--text-on-dark);
+    }
+
+    .contact-quick-btn-accent {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .contact-quick-btn-accent:hover {
+      background-color: #B47344;
+      border-color: #B47344;
+      color: var(--text-on-dark);
+    }
+
+    .social-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border-footer-divider);
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.58rem 1.05rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-on-dark);
+      background-color: rgba(239, 232, 221, 0.04);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-on-dark);
+      transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .social-pill:hover {
+      border-color: var(--accent-light);
+      background-color: rgba(158, 98, 54, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      padding-top: 1.65rem;
+      text-align: center;
+    }
+
+    .footer-bottom p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-on-dark-muted);
+    }
+
+    /* =====================================================================
+       MOBILE STICKY BAR (< 768px)
+       ===================================================================== */
+    .mobile-sticky-bar {
+      display: none;
+    }
+
+    /* =====================================================================
+       SCROLL REVEAL
+       ===================================================================== */
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.55s var(--ease-calm), transform 0.55s var(--ease-calm);
+    }
+
+    .js-reveal-ready .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .js-reveal-ready .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal,
+      .js-reveal-ready .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (max-width: 1179px) {
+      .packages-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .footer-contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .main-nav {
+        display: none;
+      }
+
+      .mobile-menu-toggle {
+        display: inline-flex;
+      }
+
+      .hero-grid,
+      .difference-intro-grid,
+      .philosophy-panel,
+      .faq-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .faq-intro {
+        position: static;
+      }
+
+      .philosophy-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .space-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 767px) {
+      :root {
+        --header-height: 74px;
+      }
+
+      .brand-logo-img {
+        height: 56px;
+      }
+
+      .btn-header {
+        display: none;
+      }
+
+      .section-hero {
+        background-image:
+          linear-gradient(rgba(239, 232, 221, 0.72), rgba(239, 232, 221, 0.72)),
+          url('images/hero-bg.jpg');
+      }
+
+      .hero-metrics {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .hero-cta-group {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-cta-group .btn {
+        width: 100%;
+      }
+
+      .comparison-grid,
+      .space-cards-grid,
+      .packages-grid,
+      .philosophy-highlights,
+      .radio-cards-grid-3,
+      .survey-columns,
+      .form-row-2,
+      .form-row-3,
+      .footer-top-tier,
+      .footer-contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quick-times-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .philosophy-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.7rem;
+      }
+
+      .philosophy-tab {
+        padding: 1rem 0.95rem;
+      }
+
+      .tab-word {
+        font-size: 1.2rem;
+      }
+
+      .tab-short {
+        font-size: 0.8rem;
+      }
+
+      .stepper-bar {
+        gap: 0.35rem;
+      }
+
+      .stepper-node {
+        flex-direction: column;
+        gap: 0.35rem;
+        flex: 1;
+      }
+
+      .stepper-label {
+        font-size: 0.74rem;
+        text-align: center;
+        line-height: 1.3;
+      }
+
+      .stepper-line {
+        margin-bottom: 1.4rem;
+        min-width: 14px;
+      }
+
+      .timeline-hours span:nth-child(even) {
+        display: none;
+      }
+
+      .timeline-block {
+        font-size: 0;
+        padding: 0;
+      }
+
+      .step-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+
+      .step-actions .btn {
+        width: 100%;
+      }
+
+      .mobile-sticky-bar {
+        display: block;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 950;
+        background-color: var(--bg-dark);
+        border-top: 1.5px solid var(--accent);
+        padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -8px 24px rgba(15, 10, 8, 0.28);
+        transition: transform var(--transition-fast), opacity var(--transition-fast);
+      }
+
+      .mobile-sticky-bar.is-hidden {
+        transform: translateY(110%);
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .mobile-sticky-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 0.85rem 1.25rem;
+        border-radius: var(--radius-sm);
+        background-color: var(--bg-dark);
+        border: 1px solid rgba(200, 138, 85, 0.55);
+        color: var(--text-on-dark);
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+
+      .site-footer {
+        padding-bottom: 6.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
+
+  <!-- =================================================================
+       THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY HEADER)
+       ================================================================= -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-logo" aria-label="L Well — Trang chủ">
+        <img src="logo.png" alt="Logo L Well — THẤU · CHẠM · MỞ · AN" class="brand-logo-img" height="68">
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <ul class="nav-list">
+          <li><a href="#khac-biet" class="nav-link">Khác biệt</a></li>
+          <li><a href="#triet-ly" class="nav-link">Triết lý</a></li>
+          <li><a href="#trai-nghiem" class="nav-link">Trải nghiệm</a></li>
+          <li><a href="#trai-nghiem" class="nav-link">Đặt lịch</a></li>
+          <li><a href="#lien-he" class="nav-link">Liên hệ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#trai-nghiem" class="btn btn-primary btn-header">Đặt lịch hẹn</a>
+        <button
+          type="button"
+          class="mobile-menu-toggle"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Mở trình đơn điều hướng"
+        >
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
+      <nav class="container mobile-nav-inner" aria-label="Điều hướng di động">
+        <a href="#khac-biet" class="mobile-nav-link">Khác biệt</a>
+        <a href="#triet-ly" class="mobile-nav-link">Triết lý · Thấu · Chạm · Mở · An</a>
+        <a href="#trai-nghiem" class="mobile-nav-link">Lựa chọn trải nghiệm</a>
+        <a href="#trai-nghiem" class="mobile-nav-link">Đặt lịch hẹn</a>
+        <a href="#faq" class="mobile-nav-link">Câu hỏi thường gặp</a>
+        <a href="#lien-he" class="mobile-nav-link">Liên hệ</a>
+        <a href="#trai-nghiem" class="btn btn-primary mobile-nav-cta">Đặt lịch trải nghiệm 1–1 →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =================================================================
+         TẦNG 1: MÀN HÌNH MỞ ĐẦU (HERO SECTION) — Ảnh nền images/hero-bg.jpg + lớp phủ #EFE8DD
+         ================================================================= -->
+    <section class="section section-hero bg-cream" id="hero">
+      <div class="container">
+        <div class="hero-content reveal">
+          <p class="eyebrow">KHÔNG GIAN GIÃN CƠ &amp; PHỤC HỒI VẬN ĐỘNG 1–1</p>
+          <h1 class="hero-title">Trả lại sự tự do cho từng chuyển động.</h1>
+          <p class="hero-lead">
+            Tách biệt khỏi những ồn ào bên ngoài, mỗi buổi hẹn riêng tư tại L Well là khoảng lặng dành trọn cho riêng bạn — nơi từng bó cơ co rút được lắng nghe đúng điểm, tháo gỡ êm ái theo nhịp thở để trả lại cảm giác nhẹ bẫng, an nhiên.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#trai-nghiem" class="btn btn-primary">Đặt lịch trải nghiệm 1–1 →</a>
+            <a href="#triet-ly" class="btn btn-outline">Khám phá</a>
+          </div>
+        </div>
+
+        <div class="hero-metrics reveal" aria-label="Thông số nổi bật tại L Well">
+          <div class="metric-item">
+            <span class="metric-value">1 : 1</span>
+            <span class="metric-label">Phòng riêng biệt hoàn toàn</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">60–120'</span>
+            <span class="metric-label">Giãn cơ theo nhịp thở sâu</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">100%</span>
+            <span class="metric-label">Cá nhân hóa theo thể trạng</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         TẦNG 2: SỰ ĐỒNG CẢM & KHÁC BIỆT CHUYÊN MÔN — Nền #EFE8DD
+         ================================================================= -->
+    <section class="section section-difference bg-cream" id="khac-biet">
+      <div class="container">
+        <div class="difference-intro-grid">
+          <div class="section-header-left reveal">
+            <p class="eyebrow">SỰ ĐỒNG CẢM &amp; KHÁC BIỆT CHUYÊN MÔN</p>
+            <h2 class="section-title">Khi cơ thể cần nhiều hơn một giấc ngủ vội hay một bài xoa bóp bề mặt.</h2>
+            <p class="section-lead">
+              Những giờ ngồi liên tục trước màn hình, những buổi tập cường độ cao hay áp lực tích tụ âm thầm khiến các nhóm cơ dần co ngắn, bó chặt và thu hẹp tầm vươn tự nhiên của khớp. Tại L Well, chuyên viên đồng hành cùng bạn theo mô hình riêng tư 1–1, kết hợp kỹ thuật giãn cơ thụ động có kiểm soát và nhịp thở sâu.
+            </p>
+          </div>
+
+          <!-- [KHUNG CHÈN ẢNH KỸ THUẬT GIÃN CƠ 1–1] -->
+          <div class="difference-visual reveal">
+            <figure class="photo-placeholder" data-image-slot="difference">
+              <!-- <img src="images/difference-stretch.jpg" alt="Kỹ thuật giãn cơ thụ động 1–1 tại L Well" class="placeholder-real-img"> -->
+              <div class="placeholder-inner">
+                <span class="placeholder-icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                    <circle cx="8.5" cy="10.5" r="1.5"></circle>
+                    <path d="M21 15l-5-5L5 19"></path>
+                  </svg>
+                </span>
+                <span class="placeholder-tag">VỊ TRÍ ẢNH 02 · TỶ LỆ 4:3</span>
+                <span class="placeholder-title">Khung ảnh giãn cơ 1–1</span>
+                <span class="placeholder-path">Chèn ảnh tại: images/difference-stretch.jpg</span>
+                <span class="placeholder-size">Kích thước khuyến nghị: 1200 × 900 px</span>
+              </div>
+            </figure>
+          </div>
+        </div>
+
+        <div class="comparison-grid">
+          <article class="compare-card compare-card-standard reveal">
+            <div class="compare-card-top">
+              <span class="compare-tag">Phương pháp phổ biến</span>
+              <h3 class="compare-title">Massage bề mặt thông thường</h3>
+            </div>
+            <ul class="compare-list">
+              <li>
+                <span class="compare-icon compare-icon-muted" aria-hidden="true">–</span>
+                <span>Tác động chủ yếu lên da và mô mềm bên ngoài.</span>
+              </li>
+              <li>
+                <span class="compare-icon compare-icon-muted" aria-hidden="true">–</span>
+                <span>Tạo cảm giác thư giãn tức thì nhưng dễ lặp lại tình trạng bó cơ sau 1–2 ngày.</span>
+              </li>
+              <li>
+                <span class="compare-icon compare-icon-muted" aria-hidden="true">–</span>
+                <span>Thực hiện theo bài rập khuôn chung cho mọi khách hàng.</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="compare-card compare-card-lwell reveal">
+            <div class="compare-card-top">
+              <span class="compare-tag compare-tag-accent">Chuyên sâu 1–1</span>
+              <h3 class="compare-title">Giãn cơ phục hồi 1–1 tại L Well</h3>
+            </div>
+            <ul class="compare-list">
+              <li>
+                <span class="compare-icon compare-icon-accent" aria-hidden="true">✓</span>
+                <span>Kéo giãn chiều dài sợi cơ và mở rộng biên độ khớp theo trục giải phẫu tự nhiên.</span>
+              </li>
+              <li>
+                <span class="compare-icon compare-icon-accent" aria-hidden="true">✓</span>
+                <span>Giải phóng tận gốc điểm “khóa chặt”, trả lại tầm vươn nhẹ nhõm và linh hoạt lâu dài.</span>
+              </li>
+              <li>
+                <span class="compare-icon compare-icon-accent" aria-hidden="true">✓</span>
+                <span>Thiết kế riêng dựa trên nhịp thở, thói quen vận động và ngưỡng chịu lực từng người.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         TẦNG 3: TRIẾT LÝ CỐT LÕI TƯƠNG TÁC (THẤU · CHẠM · MỞ · AN) — Nền #EFE8DD
+         ================================================================= -->
+    <section class="section section-philosophy bg-cream" id="triet-ly">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <p class="eyebrow">TRIẾT LÝ CỐT LÕI · THẤU · CHẠM · MỞ · AN</p>
+          <h2 class="section-title">Bốn nhịp chuyển hóa trong mỗi buổi phục hồi</h2>
+          <p class="section-lead">
+            Mỗi buổi hẹn tại L Well diễn ra chậm rãi theo một mạch chảy nhất quán — để cơ thể bạn không bị ép buộc, mà tự nguyện thả lỏng và mở rộng.
+          </p>
+        </div>
+
+        <div class="philosophy-tabs reveal" role="tablist" aria-label="Bốn nhịp triết lý L Well">
+          <button type="button" class="philosophy-tab is-active" role="tab" id="tab-thau" aria-selected="true" aria-controls="philosophy-panel" data-step="0">
+            <span class="tab-index">01</span>
+            <span class="tab-word">THẤU</span>
+            <span class="tab-short">Lắng nghe trước khi tác động</span>
+          </button>
+
+          <button type="button" class="philosophy-tab" role="tab" id="tab-cham" aria-selected="false" aria-controls="philosophy-panel" data-step="1">
+            <span class="tab-index">02</span>
+            <span class="tab-word">CHẠM</span>
+            <span class="tab-short">Điểm chạm vừa vặn, ấm áp</span>
+          </button>
+
+          <button type="button" class="philosophy-tab" role="tab" id="tab-mo" aria-selected="false" aria-controls="philosophy-panel" data-step="2">
+            <span class="tab-index">03</span>
+            <span class="tab-word">MỞ</span>
+            <span class="tab-short">Giải phóng biên độ chuyển động</span>
+          </button>
+
+          <button type="button" class="philosophy-tab" role="tab" id="tab-an" aria-selected="false" aria-controls="philosophy-panel" data-step="3">
+            <span class="tab-index">04</span>
+            <span class="tab-word">AN</span>
+            <span class="tab-short">Trạng thái nhẹ bẫng sau buổi hẹn</span>
+          </button>
+        </div>
+
+        <div class="philosophy-panel reveal" id="philosophy-panel" role="tabpanel" aria-labelledby="tab-thau">
+          <div class="philosophy-panel-content">
+            <div class="philosophy-meta">
+              <span class="philosophy-step-badge" id="philosophy-badge">01 · THẤU</span>
+              <span class="philosophy-duration" id="philosophy-duration">Đánh giá ban đầu · ~10 phút</span>
+            </div>
+            <h3 class="philosophy-panel-title" id="philosophy-title">01 · THẤU — Lắng nghe trước khi tác động</h3>
+            <p class="philosophy-panel-desc" id="philosophy-desc">
+              Mỗi cơ thể mang một lịch sử vận động và ngưỡng chịu lực riêng. Trước khi bắt đầu, chuyên viên dành thời gian đọc hiểu thói quen sinh hoạt, vùng căng mỏi và mục tiêu phục hồi của riêng bạn.
+            </p>
+            <div class="philosophy-highlights">
+              <div class="philosophy-highlight-item">
+                <span class="highlight-label">Trọng tâm nhịp này</span>
+                <p class="highlight-text" id="philosophy-focus">Kiểm tra nhanh tư thế, tầm xoay khớp và xác định chính xác nhóm cơ đang bị co ngắn.</p>
+              </div>
+              <div class="philosophy-highlight-item">
+                <span class="highlight-label">Cảm nhận của bạn</span>
+                <p class="highlight-text" id="philosophy-feeling">An tâm vì mọi tác động đều có lý do rõ ràng, tôn trọng giới hạn cơ thể ngay từ phút đầu.</p>
+              </div>
+            </div>
+            <div class="philosophy-panel-nav">
+              <button type="button" class="text-step-btn" id="philosophy-prev" aria-label="Nhịp trước">← Nhịp trước</button>
+              <span class="step-counter" id="philosophy-counter">01 / 04</span>
+              <button type="button" class="text-step-btn" id="philosophy-next" aria-label="Nhịp tiếp theo">Nhịp tiếp theo →</button>
+            </div>
+          </div>
+
+          <!-- [KHUNG CHÈN ẢNH 4 NHỊP TRIẾT LÝ — tự cập nhật đường dẫn theo từng nhịp] -->
+          <div class="philosophy-panel-media">
+            <figure class="photo-placeholder" id="philosophy-photo-slot">
+              <div class="placeholder-inner">
+                <span class="placeholder-icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                    <circle cx="8.5" cy="10.5" r="1.5"></circle>
+                    <path d="M21 15l-5-5L5 19"></path>
+                  </svg>
+                </span>
+                <span class="placeholder-tag" id="philosophy-slot-tag">ẢNH MINH HỌA NHỊP 01 · TỶ LỆ 4:3</span>
+                <span class="placeholder-title" id="philosophy-slot-title">Khung ảnh nhịp Thấu</span>
+                <span class="placeholder-path" id="philosophy-slot-path">Chèn ảnh tại: images/step-thau.jpg</span>
+                <span class="placeholder-size">Kích thước khuyến nghị: 1000 × 750 px</span>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         TẦNG 4: CÁC LỰA CHỌN BUỔI TRẢI NGHIỆM (4 THẺ) — Nền #EFE8DD
+         ================================================================= -->
+    <section class="section section-packages bg-cream" id="trai-nghiem">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <p class="eyebrow">CÁC LỰA CHỌN BUỔI TRẢI NGHIỆM</p>
+          <h2 class="section-title">Lựa chọn thời lượng phù hợp với nhịp sống của bạn</h2>
+        </div>
+
+        <div class="packages-grid">
+          <!-- Thẻ 1: 60 PHÚT (Nền #F7F2EA, viền 1.5px #9E6236 đồng nhất) -->
+          <article class="package-card package-card-accent reveal">
+            <div class="package-top-meta">
+              <span class="package-duration">60 PHÚT</span>
+              <span class="package-subtitle-tag">Trọng tâm vùng mỏi</span>
+            </div>
+            <h3 class="package-name">Phục Hồi Trọng Tâm</h3>
+            <p class="package-price">600.000đ / buổi</p>
+            <p class="package-desc">
+              Trải nghiệm trọn vẹn quy trình tập trung xử lý dứt điểm các vùng căng cứng cục bộ như cổ vai gáy hoặc thắt lưng. Lựa chọn lý tưởng để cơ thể nhẹ nhõm tức thì sau giờ làm việc bận rộn.
+            </p>
+            <ul class="package-features">
+              <li><span class="check-mark" aria-hidden="true">✓</span><span>Đánh giá nhanh tầm vận động &amp; xác định điểm bó cơ chính</span></li>
+              <li><span class="check-mark" aria-hidden="true">✓</span><span>Giãn cơ thụ động 1–1 chuyên sâu vào 2 nhóm vùng trọng tâm</span></li>
+              <li><span class="check-mark" aria-hidden="true">✓</span><span>Hướng dẫn 2 động tác tự mở biên độ &amp; duy trì tại nhà</span></li>
+            </ul>
+            <a href="dat-lich.html?goi=60" class="btn btn-outline package-select-btn">
+              Chọn buổi này
+            </a>
+          </article>
+
+          <!-- Thẻ 2: 90 PHÚT (Nổi bật nền tối #1F1713) -->
+          <article class="package-card package-card-featured reveal">
+            <div class="package-top-meta">
+              <span class="package-duration">90 PHÚT</span>
+              <span class="package-badge-popular">Được chọn nhiều nhất</span>
+            </div>
+            <h3 class="package-name">Tái Tạo Sâu Toàn Diện</h3>
+            <p class="package-price">800.000đ / buổi</p>
+            <p class="package-desc">
+              Hành trình chăm sóc toàn diện từ đầu đến chân, giúp giải phóng sâu trục cột sống, lồng ngực, hông và chi dưới. Dành cho cơ thể cần được tháo gỡ tận gốc sự mệt mỏi và tái lập trạng thái cân bằng.
+            </p>
+            <ul class="package-features">
+              <li><span class="check-mark" aria-hidden="true">✓</span><span>Đánh giá toàn diện sự cân bằng trục &amp; biên độ vận động cơ thể</span></li>
+              <li><span class="check-mark" aria-hidden="true">✓</span><span>Giãn cơ sâu toàn thân kết hợp nhịp thở chậm điều hòa</span></li>
+              <li><span class="check-mark" aria-hidden="true">✓</span><span>Thư giãn hệ thần kinh &amp; thưởng trà ấm thảo mộc sau buổi tập</span></li>
+            </ul>
+            <a href="dat-lich.html?goi=90" class="btn btn-accent package-select-btn">
+              Chọn buổi này
+            </a>
+          </article>
+
+          <!-- Thẻ 3: 120 PHÚT (Nền #F7F2EA, viền 1.5px #9E6236 đồng nhất) -->
+          <article class="package-card package-card-accent reveal">
+            <div class="package-top-meta">
+              <span class="package-duration">120 PHÚT</span>
+              <span class="package-subtitle-tag">Chuyên sâu đặc biệt</span>
+            </div>
+            <h3 class="package-name">Trị Liệu Chuyên Sâu</h3>
+            <p class="package-price">1.000.000đ / buổi</p>
+            <p class="package-desc">
+              Thời lượng mở rộng dành riêng cho cơ thể bó cứng lâu ngày hoặc người tập luyện cường độ cao cần giải phóng sâu từng lớp cơ, mở rộng tối đa biên độ mọi khớp và phục hồi hệ thần kinh trọn vẹn.
+            </p>
+            <ul class="package-features">
+              <li><span class="check-mark" aria-hidden="true">✓</span><span>Phân tích chi tiết sự mất cân bằng cơ &amp; tầm vận động từng khớp</span></li>
+              <li><span class="check-mark" aria-hidden="true">✓</span><span>Kéo giãn sâu đa tầng kết hợp kỹ thuật giải phóng điểm kích hoạt</span></li>
+              <li><span class="check-mark" aria-hidden="true">✓</span><span>Thư giãn sâu hệ thần kinh, thưởng trà ấm &amp; lộ trình phục hồi cá nhân</span></li>
+            </ul>
+            <a href="dat-lich.html?goi=120" class="btn btn-outline package-select-btn">
+              Chọn buổi này
+            </a>
+          </article>
+
+          <!-- Thẻ 4: GÓI 4 BUỔI (Nền #F7F2EA, viền 1.5px #9E6236 đồng nhất — Tư vấn qua Zalo) -->
+          <article class="package-card package-card-accent reveal">
+            <div class="package-top-meta">
+              <span class="package-duration">GÓI 4 BUỔI</span>
+              <span class="package-subtitle-tag">Duy trì bền vững</span>
+            </div>
+            <h3 class="package-name">Lộ Trình Khai Mở Định Kỳ</h3>
+            <p class="package-price">Thời gian linh hoạt, phù hợp lịch trình của khách</p>
+            <p class="package-desc">
+              Dành cho người chơi thể thao hoặc dân văn phòng muốn cải thiện biên độ vận động bền vững và duy trì sự linh hoạt mỗi tuần.
+            </p>
+            <ul class="package-features">
+              <li><span class="check-mark" aria-hidden="true">✓</span><span>Hồ sơ theo dõi tiến độ mở khớp riêng qua từng buổi</span></li>
+              <li><span class="check-mark" aria-hidden="true">✓</span><span>Ưu tiên khung giờ đẹp cố định trong tuần</span></li>
+              <li><span class="check-mark" aria-hidden="true">✓</span><span>Tư vấn chỉnh sửa tư thế &amp; bài tập bổ trợ 1–1 qua Zalo / Email</span></li>
+            </ul>
+            <a
+              href="https://zalo.me/0566031915"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline package-select-btn"
+              data-consult-4pack="true"
+            >
+              Tư vấn lộ trình qua Zalo →
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         TẦNG 5: CÂU HỎI THƯỜNG GẶP (FAQ) — Nền #EFE8DD
+         ================================================================= -->
+    <section class="section section-faq bg-cream" id="faq">
+      <div class="container">
+        <div class="faq-layout">
+          <div class="faq-intro reveal">
+            <p class="eyebrow">CÂU HỎI THƯỜNG GẶP</p>
+            <h2 class="section-title">Giải đáp trước buổi hẹn đầu tiên tại L Well</h2>
+            <p class="section-lead">
+              Nếu bạn lần đầu trải nghiệm giãn cơ thụ động 1–1, những câu hỏi dưới đây sẽ giúp bạn hình dung rõ ràng và an tâm hơn trước khi ghé phòng.
+            </p>
+            <div class="faq-contact-note">
+              <span>Cần tư vấn riêng về tình trạng cơ thể?</span>
+              <a href="https://zalo.me/0566031915" target="_blank" rel="noopener noreferrer" class="faq-zalo-link">
+                Nhắn trực tiếp qua Zalo L Well →
+              </a>
+            </div>
+          </div>
+
+          <div class="faq-list reveal">
+            <article class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="true" aria-controls="faq-ans-1">
+                <span>Giãn cơ phục hồi 1–1 có gây đau không? Người cơ rất cứng có đi được không?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer" id="faq-ans-1">
+                <p>
+                  Hoàn toàn phù hợp — phần lớn khách đến L Well đều đang trong tình trạng cơ co cứng lâu ngày do ngồi văn phòng hoặc tập luyện. Chuyên viên luôn kiểm soát biên độ ở ngưỡng “căng êm và dễ thở” (không ép đau, không bẻ khớp đột ngột), điều chỉnh nhịp độ chậm rãi theo từng hơi thở ra của bạn.
+                </p>
+              </div>
+            </article>
+
+            <article class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-2">
+                <span>Tôi có cần chuẩn bị trang phục hay mang theo gì khi đến phòng không?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer" id="faq-ans-2" hidden>
+                <p>
+                  Bạn không cần mang theo gì cả. L Well đã chuẩn bị sẵn trang phục giãn cơ mềm thoáng co giãn 4 chiều (đủ kích cỡ) được giặt sạch và khử khuẩn riêng cho từng lượt khách, cùng nước lọc và trà thảo mộc ấm. Bạn chỉ nên tránh ăn quá no trong vòng 45–60 phút trước buổi hẹn.
+                </p>
+              </div>
+            </article>
+
+            <article class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-3">
+                <span>Giãn cơ thụ động 1–1 khác gì so với tự giãn cơ, yoga hay đi massage?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer" id="faq-ans-3" hidden>
+                <p>
+                  Khi tự giãn cơ, cơ thể thường vô thức gồng nhẹ để giữ thăng bằng nên khó đi tới lớp sợi cơ sâu. Trong buổi giãn cơ thụ động 1–1, bạn thả lỏng hoàn toàn còn chuyên viên cố định khớp đúng trục giải phẫu và kéo giãn êm ái — giúp mở biên độ khớp sâu hơn và tháo gỡ tận gốc điểm co rút thay vì chỉ xoa dịu bề mặt.
+                </p>
+              </div>
+            </article>
+
+            <article class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-4">
+                <span>Nên chọn gói 60 phút, 90 phút hay 120 phút cho buổi đầu tiên?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer" id="faq-ans-4" hidden>
+                <p>
+                  Nếu bạn chỉ cần giải phóng nhanh 1–2 vùng trọng tâm như cổ vai gáy hoặc thắt lưng, gói <strong>60 phút</strong> là lựa chọn gọn gàng. Gói <strong>90 phút</strong> được chọn nhiều nhất để phục hồi trọn vẹn toàn thân. Với cơ thể bó cứng lâu ngày hoặc người chơi thể thao cường độ cao, gói <strong>120 phút</strong> giúp giải phóng sâu đa tầng và mở khớp toàn trục tối ưu nhất.
+                </p>
+              </div>
+            </article>
+
+            <article class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-5">
+                <span>Bao lâu nên thực hiện giãn cơ phục hồi một lần?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer" id="faq-ans-5" hidden>
+                <p>
+                  Ngay sau buổi đầu tiên bạn sẽ cảm nhận rõ sự nhẹ bẫng và tầm vươn thoáng hơn. Để cơ thể ghi nhớ biên độ mới và duy trì bền vững, tần suất lý tưởng là 1 buổi mỗi 1–2 tuần, kết hợp 2–3 phút động tác duy trì tại nhà do chuyên viên hướng dẫn riêng.
+                </p>
+              </div>
+            </article>
+
+            <article class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-6">
+                <span>Chính sách thay đổi / dời khung giờ hẹn và giữ lịch tại L Well thế nào?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer" id="faq-ans-6" hidden>
+                <p>
+                  Khi cần thay đổi hoặc dời lịch hẹn, quý khách vui lòng thông báo trước tối thiểu 01 tiếng (60 phút) qua Zalo hoặc Hotline để L Well sắp xếp lại khung giờ phù hợp. Phòng giữ lịch tối đa 30 phút kể từ giờ hẹn cho khách trải nghiệm lần đầu; với khách gói liệu trình từ 4 buổi đến muộn trong vòng 30 phút, L Well hỗ trợ dời sang khung giờ trống gần nhất hoặc tiếp tục trong thời gian còn lại của buổi.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       TẦNG 7B: CHÂN TRANG (FOOTER — BỐ CỤC 2 TẦNG TRÊN/DƯỚI) — Nền #1F1713
+       ================================================================= -->
+  <footer class="site-footer bg-dark" id="lien-he">
+    <div class="container">
+      <!-- 1. TẦNG TRÊN CỦA FOOTER: 2 cột bằng nhau 50% – 50% -->
+      <div class="footer-top-tier">
+        <!-- Cột trái: Thương hiệu L Well -->
+        <div class="footer-col-left">
+          <a href="#hero" class="footer-logo-link" aria-label="L Well — Quay lên đầu trang">
+            <img src="logo.png" alt="Logo L Well phiên bản sáng màu" class="footer-logo-img" width="52" height="54">
+          </a>
+          <p class="footer-slogan">“Một giờ tĩnh tại để cơ thể được thở ra.”</p>
+          <p class="footer-brand-desc">
+            L Well là không gian giãn cơ trị liệu và phục hồi vận động riêng tư 1–1, đồng hành cùng bạn tháo gỡ những bó cơ co rút theo triết lý Thấu · Chạm · Mở · An.
+          </p>
+          <p class="footer-motto-line">THẤU · CHẠM · MỞ · AN</p>
+        </div>
+
+        <!-- Cột phải: Không gian & Giờ hoạt động -->
+        <div class="footer-col-right">
+          <h3 class="footer-heading">Không gian &amp; Giờ hoạt động</h3>
+
+          <div class="footer-info-block">
+            <span class="footer-info-label">ĐỊA CHỈ PHÒNG RIÊNG</span>
+            <p class="footer-info-text" id="studio-address-text">
+              Tầng 2, số 61A, ngõ 5 Hoàng Quốc Việt, phường Nghĩa Đô, Hà Nội
+            </p>
+          </div>
+
+          <div class="footer-info-block">
+            <span class="footer-info-label">GIỜ PHỤC VỤ</span>
+            <p class="footer-info-text" id="studio-hours-text">
+              09:00 – 21:00 tất cả các ngày trong tuần
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. TẦNG DƯỚI CỦA FOOTER: Trải ngang 4 thẻ liên hệ + Mạng xã hội + Bản quyền -->
+      <div class="footer-bottom-tier">
+        <h3 class="footer-connect-heading">Kết nối trực tiếp với L Well</h3>
+
+        <div class="footer-contact-grid">
+          <!-- Thẻ 1: Hotline / Điện thoại -->
+          <div class="footer-contact-card">
+            <div class="contact-card-top">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </span>
+              <span class="contact-label">HOTLINE / ĐIỆN THOẠI</span>
+            </div>
+            <div class="contact-value-wrap">
+              <a href="tel:0559863838" class="contact-value">0559 863 838</a>
+              <span class="contact-sep">/</span>
+              <a href="tel:0566031915" class="contact-value">0566 031 915</a>
+            </div>
+            <a href="tel:0559863838" class="contact-quick-btn">Gọi ngay</a>
+          </div>
+
+          <!-- Thẻ 2: Zalo Đặt lịch & Tư vấn -->
+          <div class="footer-contact-card">
+            <div class="contact-card-top">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+              </span>
+              <span class="contact-label">ZALO ĐẶT LỊCH &amp; TƯ VẤN</span>
+            </div>
+            <div class="contact-value-wrap">
+              <a href="https://zalo.me/0566031915" target="_blank" rel="noopener noreferrer" class="contact-value">zalo.me/0566 031 915</a>
+            </div>
+            <a href="https://zalo.me/0566031915" target="_blank" rel="noopener noreferrer" class="contact-quick-btn contact-quick-btn-accent">Nhắn Zalo</a>
+          </div>
+
+          <!-- Thẻ 3: Website chính thức -->
+          <div class="footer-contact-card">
+            <div class="contact-card-top">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </span>
+              <span class="contact-label">WEBSITE CHÍNH THỨC</span>
+            </div>
+            <div class="contact-value-wrap">
+              <a href="https://lwell.vn" target="_blank" rel="noopener noreferrer" class="contact-value">lwell.vn</a>
+            </div>
+          </div>
+
+          <!-- Thẻ 4: Email -->
+          <div class="footer-contact-card">
+            <div class="contact-card-top">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </span>
+              <span class="contact-label">EMAIL</span>
+            </div>
+            <div class="contact-value-wrap">
+              <a href="mailto:lwell.contactt@gmail.com" class="contact-value">lwell.contactt@gmail.com</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hàng nút mạng xã hội nằm ngang -->
+        <div class="social-links-row" aria-label="Mạng xã hội chính thức của L Well">
+          <a href="https://www.facebook.com/share/1HXmow3chL/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="social-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+            </svg>
+            <span>Facebook</span>
+          </a>
+
+          <a href="https://www.instagram.com/long.lwell?knvt=Nmg0OHpkNW9iemp0" target="_blank" rel="noopener noreferrer" class="social-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>Instagram</span>
+          </a>
+
+          <a href="https://www.threads.com/@long.lwell?igshid=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer" class="social-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12a7 7 0 1 0-2.05 4.95"></path>
+              <path d="M15 12a3 3 0 1 1-3-3c1.66 0 3 1.34 3 3v1.5a2 2 0 0 0 4 0V12"></path>
+            </svg>
+            <span>Threads</span>
+          </a>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 L Well — Không Gian Giãn Cơ &amp; Phục Hồi Vận Động 1–1. Bảo lưu mọi quyền.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       TIỆN ÍCH DI ĐỘNG (MOBILE STICKY BAR — < 768px)
+       ================================================================= -->
+  <div class="mobile-sticky-bar" id="mobile-sticky-bar">
+    <a href="#trai-nghiem" class="mobile-sticky-btn">Đặt lịch riêng tư 1–1</a>
+  </div>
+
+  <script>
+    /* =====================================================================
+       L WELL — CẤU HÌNH TRUNG TÂM & TƯƠNG TÁC TRANG CHỦ (index.html)
+       (Phần đặt lịch 3 bước, Google Sheets 2 chiều & EmailJS nằm tại dat-lich.html)
+       ===================================================================== */
+    const SITE_CONFIG = {
+      brandName: 'L Well',
+      zaloUrl: 'https://zalo.me/0566031915',
+      contactEmail: 'lwell.contactt@gmail.com',
+      address: 'Tầng 2, số 61A, ngõ 5 Hoàng Quốc Việt, phường Nghĩa Đô, Hà Nội',
+      hours: '09:00 – 21:00 tất cả các ngày trong tuần',
+      consult4PackGreeting:
+        'Chào L Well, mình muốn tư vấn đăng ký Gói 4 buổi Lộ Trình Khai Mở Định Kỳ.',
+
+      // Đường dẫn ảnh mặc định: chỉ cần bỏ file đúng tên vào thư mục images/ là web tự nhận
+      // (Hỗ trợ tự động nhận các đuôi .jpg, .jpeg, .png, .webp; chưa có file sẽ tự giữ khung chờ ảnh)
+      images: {
+        difference: 'images/difference-stretch.jpg'
+      },
+
+      philosophySteps: [
+        {
+          id: 'tab-thau',
+          badge: '01 · THẤU',
+          duration: 'Đánh giá ban đầu · ~10 phút',
+          title: '01 · THẤU — Lắng nghe trước khi tác động',
+          desc: 'Mỗi cơ thể mang một lịch sử vận động và ngưỡng chịu lực riêng. Trước khi bắt đầu, chuyên viên dành thời gian đọc hiểu thói quen sinh hoạt, vùng căng mỏi và mục tiêu phục hồi của riêng bạn.',
+          focus: 'Kiểm tra nhanh tư thế, tầm xoay khớp và xác định chính xác nhóm cơ đang bị co ngắn.',
+          feeling: 'An tâm vì mọi tác động đều có lý do rõ ràng, tôn trọng giới hạn cơ thể ngay từ phút đầu.',
+          slotTag: 'ẢNH MINH HỌA NHỊP 01 · TỶ LỆ 4:3',
+          slotTitle: 'Khung ảnh nhịp Thấu',
+          slotPath: 'Chèn ảnh tại: images/step-thau.jpg',
+          imageSrc: 'images/step-thau.jpg'
+        },
+        {
+          id: 'tab-cham',
+          badge: '02 · CHẠM',
+          duration: 'Dẫn nhịp & thả lỏng · ~15 phút',
+          title: '02 · CHẠM — Điểm chạm vừa vặn, ấm áp',
+          desc: 'Đôi tay dẫn nhịp với độ sâu và tốc độ điều chỉnh theo từng hơi thở. Không vội vàng, không gồng cứng — chỉ là sự nâng đỡ đủ tin cậy để hệ thần kinh và các thớ cơ cho phép mình buông lỏng.',
+          focus: 'Làm ấm mô mềm, giải tỏa phản xạ gồng bảo vệ và đồng bộ hóa nhịp thở sâu chậm.',
+          feeling: 'Cảm giác nâng đỡ vững vàng, êm ái khi vai và lưng bắt đầu thả lỏng xuống mặt giường.',
+          slotTag: 'ẢNH MINH HỌA NHỊP 02 · TỶ LỆ 4:3',
+          slotTitle: 'Khung ảnh nhịp Chạm',
+          slotPath: 'Chèn ảnh tại: images/step-cham.jpg',
+          imageSrc: 'images/step-cham.jpg'
+        },
+        {
+          id: 'tab-mo',
+          badge: '03 · MỞ',
+          duration: 'Giãn cơ chuyên sâu · 30–80 phút',
+          title: '03 · MỞ — Giải phóng biên độ chuyển động',
+          desc: 'Từng nhóm cơ co rút được kéo giãn êm ái theo đúng trục tự nhiên. Cổ vai gáy thoát khỏi cảm giác trì nặng, lồng ngực mở rộng đón hơi thở sâu và các khớp lấy lại sự linh hoạt vốn có.',
+          focus: 'Kéo giãn thụ động có kiểm soát theo trục giải phẫu, tháo gỡ tận gốc các điểm khóa cơ.',
+          feeling: 'Căng êm vừa ngưỡng, mỗi hơi thở ra giúp khớp mở rộng thêm một khoảng nhẹ nhõm.',
+          slotTag: 'ẢNH MINH HỌA NHỊP 03 · TỶ LỆ 4:3',
+          slotTitle: 'Khung ảnh nhịp Mở',
+          slotPath: 'Chèn ảnh tại: images/step-mo.jpg',
+          imageSrc: 'images/step-mo.jpg'
+        },
+        {
+          id: 'tab-an',
+          badge: '04 · AN',
+          duration: 'Ổn định & trà ấm · ~10 phút',
+          title: '04 · AN — Trạng thái nhẹ bẫng sau buổi hẹn',
+          desc: 'Không chỉ là cảm giác dễ chịu nhất thời, sự phục hồi trọn vẹn khép lại bằng sự tĩnh tại trong tâm trí và một cơ thể vững vàng, sẵn sàng cho nhịp sống ngày mới.',
+          focus: 'Điều hòa hệ thần kinh, hướng dẫn 2 động tác duy trì tại nhà và thưởng trà thảo mộc ấm.',
+          feeling: 'Bước ra khỏi phòng với dáng đứng thẳng tự nhiên, hơi thở sâu và cơ thể nhẹ bẫng.',
+          slotTag: 'ẢNH MINH HỌA NHỊP 04 · TỶ LỆ 4:3',
+          slotTitle: 'Khung ảnh nhịp An',
+          slotPath: 'Chèn ảnh tại: images/step-an.jpg',
+          imageSrc: 'images/step-an.jpg'
+        }
+      ]
+    };
+
+    const resolvedImageCache = new Map();
+
+    function buildImageCandidates(primaryPath) {
+      if (!primaryPath) return [];
+      const base = primaryPath.replace(/\.(jpg|jpeg|png|webp)$/i, '');
+      const list = [primaryPath, `${base}.jpg`, `${base}.jpeg`, `${base}.png`, `${base}.webp`];
+      return Array.from(new Set(list));
+    }
+
+    function loadAutoSlotImage(slotEl, primaryPath, altText) {
+      if (!slotEl) return;
+
+      const clearSlotPhoto = () => {
+        const existingImg = slotEl.querySelector('img.placeholder-real-img');
+        if (existingImg) existingImg.remove();
+        slotEl.classList.remove('has-photo');
+      };
+
+      const applySlotPhoto = (src) => {
+        let img = slotEl.querySelector('img.placeholder-real-img');
+        if (!img) {
+          img = document.createElement('img');
+          img.className = 'placeholder-real-img';
+          slotEl.prepend(img);
+        }
+        img.src = src;
+        img.alt = altText || 'Hình ảnh L Well';
+        slotEl.classList.add('has-photo');
+      };
+
+      if (!primaryPath) {
+        clearSlotPhoto();
+        return;
+      }
+
+      if (resolvedImageCache.has(primaryPath)) {
+        const cached = resolvedImageCache.get(primaryPath);
+        if (cached) applySlotPhoto(cached);
+        else clearSlotPhoto();
+        return;
+      }
+
+      const token = String(Date.now()) + '-' + Math.random().toString(36).slice(2);
+      slotEl.dataset.loadToken = token;
+      const candidates = buildImageCandidates(primaryPath);
+
+      const tryNext = (idx) => {
+        if (slotEl.dataset.loadToken !== token) return;
+        if (idx >= candidates.length) {
+          resolvedImageCache.set(primaryPath, null);
+          clearSlotPhoto();
+          return;
+        }
+        const candidateUrl = candidates[idx];
+        const probe = new Image();
+        probe.onload = () => {
+          if (slotEl.dataset.loadToken !== token) return;
+          if (probe.naturalWidth > 0) {
+            resolvedImageCache.set(primaryPath, candidateUrl);
+            applySlotPhoto(candidateUrl);
+          } else {
+            tryNext(idx + 1);
+          }
+        };
+        probe.onerror = () => {
+          if (slotEl.dataset.loadToken !== token) return;
+          tryNext(idx + 1);
+        };
+        probe.src = candidateUrl;
+      };
+
+      tryNext(0);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applySiteConfig();
+      initHeaderAndNavigation();
+      initPhilosophyTabs();
+      initConsult4PackLinks();
+      initFaqAccordion();
+      initMobileStickyBar();
+      initScrollReveal();
+    });
+
+    /* =====================================================================
+       1. ÁP DỤNG CẤU HÌNH ĐỊA CHỈ & ẢNH TỰ NHẬN TRONG THƯ MỤC images/
+       ===================================================================== */
+    function applySiteConfig() {
+      const addressEl = document.getElementById('studio-address-text');
+      const hoursEl = document.getElementById('studio-hours-text');
+      if (addressEl && SITE_CONFIG.address) addressEl.textContent = SITE_CONFIG.address;
+      if (hoursEl && SITE_CONFIG.hours) hoursEl.textContent = SITE_CONFIG.hours;
+
+      Object.entries(SITE_CONFIG.images || {}).forEach(([slotKey, imgPath]) => {
+        if (!imgPath) return;
+        const slot = document.querySelector(`[data-image-slot="${slotKey}"]`);
+        if (!slot) return;
+        loadAutoSlotImage(slot, imgPath, `Kỹ thuật giãn cơ thụ động 1–1 tại L Well`);
+      });
+    }
+
+    /* =====================================================================
+       2. STICKY HEADER & MOBILE MENU
+       ===================================================================== */
+    function initHeaderAndNavigation() {
+      const header = document.getElementById('site-header');
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      const updateHeaderScroll = () => {
+        if (header) header.classList.toggle('is-scrolled', window.scrollY > 16);
+      };
+      updateHeaderScroll();
+      window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+
+      const setDrawerOpen = (isOpen) => {
+        if (!menuBtn || !drawer) return;
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+        menuBtn.setAttribute('aria-label', isOpen ? 'Đóng trình đơn điều hướng' : 'Mở trình đơn điều hướng');
+        drawer.hidden = !isOpen;
+      };
+
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', () => {
+          setDrawerOpen(menuBtn.getAttribute('aria-expanded') !== 'true');
+        });
+        drawer.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => setDrawerOpen(false));
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+            setDrawerOpen(false);
+            menuBtn.focus();
+          }
+        });
+        window.addEventListener('resize', () => {
+          if (window.innerWidth > 1024) setDrawerOpen(false);
+        });
+      }
+
+      if ('IntersectionObserver' in window && navLinks.length) {
+        const sectionMap = new Map();
+        navLinks.forEach((link) => {
+          const targetId = link.getAttribute('href');
+          if (targetId && targetId.startsWith('#')) {
+            const section = document.querySelector(targetId);
+            if (section && !sectionMap.has(section)) sectionMap.set(section, link);
+          }
+        });
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                navLinks.forEach((link) => link.classList.remove('is-active'));
+                const activeLink = sectionMap.get(entry.target);
+                if (activeLink) activeLink.classList.add('is-active');
+              }
+            });
+          },
+          { rootMargin: '-32% 0px -55% 0px', threshold: 0 }
+        );
+        sectionMap.forEach((_, section) => observer.observe(section));
+      }
+    }
+
+    /* =====================================================================
+       3. TẦNG 3: TRIẾT LÝ CỐT LÕI TƯƠNG TÁC (THẤU · CHẠM · MỞ · AN)
+       ===================================================================== */
+    function initPhilosophyTabs() {
+      const tabs = Array.from(document.querySelectorAll('.philosophy-tab'));
+      const panel = document.getElementById('philosophy-panel');
+      const badgeEl = document.getElementById('philosophy-badge');
+      const durationEl = document.getElementById('philosophy-duration');
+      const titleEl = document.getElementById('philosophy-title');
+      const descEl = document.getElementById('philosophy-desc');
+      const focusEl = document.getElementById('philosophy-focus');
+      const feelingEl = document.getElementById('philosophy-feeling');
+      const counterEl = document.getElementById('philosophy-counter');
+      const slotEl = document.getElementById('philosophy-photo-slot');
+      const slotTagEl = document.getElementById('philosophy-slot-tag');
+      const slotTitleEl = document.getElementById('philosophy-slot-title');
+      const slotPathEl = document.getElementById('philosophy-slot-path');
+      const prevBtn = document.getElementById('philosophy-prev');
+      const nextBtn = document.getElementById('philosophy-next');
+
+      if (!tabs.length || !panel) return;
+
+      let activeIndex = 0;
+      let switchTimer = null;
+
+      const renderStep = (index, animate = true) => {
+        const steps = SITE_CONFIG.philosophySteps;
+        const safeIndex = (index + steps.length) % steps.length;
+        const step = steps[safeIndex];
+        activeIndex = safeIndex;
+
+        tabs.forEach((tab, idx) => {
+          const isSelected = idx === safeIndex;
+          tab.classList.toggle('is-active', isSelected);
+          tab.setAttribute('aria-selected', String(isSelected));
+        });
+
+        const applyContent = () => {
+          panel.setAttribute('aria-labelledby', step.id);
+          if (badgeEl) badgeEl.textContent = step.badge;
+          if (durationEl) durationEl.textContent = step.duration;
+          if (titleEl) titleEl.textContent = step.title;
+          if (descEl) descEl.textContent = step.desc;
+          if (focusEl) focusEl.textContent = step.focus;
+          if (feelingEl) feelingEl.textContent = step.feeling;
+          if (counterEl) counterEl.textContent = `0${safeIndex + 1} / 0${steps.length}`;
+          if (slotTagEl) slotTagEl.textContent = step.slotTag;
+          if (slotTitleEl) slotTitleEl.textContent = step.slotTitle;
+          if (slotPathEl) slotPathEl.textContent = step.slotPath;
+
+          if (slotEl) {
+            loadAutoSlotImage(slotEl, step.imageSrc, step.title);
+          }
+          panel.classList.remove('is-switching');
+        };
+
+        if (animate) {
+          clearTimeout(switchTimer);
+          panel.classList.add('is-switching');
+          switchTimer = setTimeout(applyContent, 130);
+        } else {
+          applyContent();
+        }
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const stepIdx = Number(tab.dataset.step);
+          if (stepIdx !== activeIndex) renderStep(stepIdx, true);
+        });
+        tab.addEventListener('keydown', (event) => {
+          if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            const nextIdx = (activeIndex + 1) % tabs.length;
+            renderStep(nextIdx, true);
+            tabs[nextIdx].focus();
+          } else if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            const prevIdx = (activeIndex - 1 + tabs.length) % tabs.length;
+            renderStep(prevIdx, true);
+            tabs[prevIdx].focus();
+          }
+        });
+      });
+
+      if (prevBtn) prevBtn.addEventListener('click', () => renderStep(activeIndex - 1, true));
+      if (nextBtn) nextBtn.addEventListener('click', () => renderStep(activeIndex + 1, true));
+      renderStep(0, false);
+    }
+
+    /* =====================================================================
+       4. TƯ VẤN ZALO GÓI 4 BUỔI (TỰ ĐỘNG CHÉP CÂU CHÀO)
+       ===================================================================== */
+    async function copyTextToClipboard(text) {
+      if (!text) return false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (_) {
+        // Fallback textarea bên dưới
+      }
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (_) {
+        ok = false;
+      }
+      document.body.removeChild(temp);
+      return ok;
+    }
+
+    function initConsult4PackLinks() {
+      document.querySelectorAll('[data-consult-4pack="true"]').forEach((link) => {
+        link.addEventListener('click', () => {
+          copyTextToClipboard(SITE_CONFIG.consult4PackGreeting);
+          if (link.classList.contains('package-select-btn')) {
+            const originalText = link.textContent;
+            link.textContent = '✓ Đã chép lời nhắn · Đang mở Zalo';
+            setTimeout(() => {
+              link.textContent = originalText;
+            }, 3200);
+          }
+        });
+      });
+    }
+
+    /* =====================================================================
+       5. FAQ ACCORDION
+       ===================================================================== */
+    function initFaqAccordion() {
+      const faqButtons = Array.from(document.querySelectorAll('.faq-question'));
+      faqButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('aria-controls');
+          const answerEl = targetId ? document.getElementById(targetId) : null;
+          if (!answerEl) return;
+
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          faqButtons.forEach((other) => {
+            const otherAns = document.getElementById(other.getAttribute('aria-controls') || '');
+            other.setAttribute('aria-expanded', 'false');
+            if (otherAns) otherAns.hidden = true;
+          });
+
+          if (!isOpen) {
+            btn.setAttribute('aria-expanded', 'true');
+            answerEl.hidden = false;
+          }
+        });
+      });
+    }
+
+    /* =====================================================================
+       6. MOBILE STICKY BAR (ẨN KHI ĐANG Ở KHU VỰC CHỌN GÓI TRẢI NGHIỆM)
+       ===================================================================== */
+    function initMobileStickyBar() {
+      const stickyBar = document.getElementById('mobile-sticky-bar');
+      const packagesSection = document.getElementById('trai-nghiem');
+      if (!stickyBar || !packagesSection || !('IntersectionObserver' in window)) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            stickyBar.classList.toggle('is-hidden', entry.isIntersecting);
+          });
+        },
+        { threshold: 0.1 }
+      );
+      observer.observe(packagesSection);
+    }
+
+    /* =====================================================================
+       7. SCROLL REVEAL TĨNH TẠI
+       ===================================================================== */
+    function initScrollReveal() {
+      const revealEls = document.querySelectorAll('.reveal');
+      if (!revealEls.length || !('IntersectionObserver' in window)) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      document.documentElement.classList.add('js-reveal-ready');
+      const observer = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.02, rootMargin: '0px 0px 60px 0px' }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+    }
+  </script>
+</body>
+</html>
